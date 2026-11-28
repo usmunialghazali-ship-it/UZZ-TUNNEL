@@ -162,7 +162,7 @@ await HomeWidget.updateWidget(name: 'UzzWidgetProvider', androidName: 'UzzWidget
     setState(() { connecting = false; connected = false; status = 'Ready'; });    setState(() { connecting = false; connected = false; status = 'Ready'; });
     await HomeWidget.saveWidgetData<String>('status', 'Terputus');
     await HomeWidget.updateWidget(name: 'UzzWidgetProvider', androidName: 'UzzWidgetProvider');
-  }
+  });
   }
   }
   void addServer() {
