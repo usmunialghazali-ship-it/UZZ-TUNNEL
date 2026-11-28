@@ -61,6 +61,7 @@ class _HomeState extends State<Home> {
       down = '${s.downloadSpeed}';
     }
   });
+          });
     _init();
   }
 
