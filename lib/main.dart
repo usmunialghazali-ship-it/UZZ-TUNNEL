@@ -80,7 +80,11 @@ class _HomeState extends State<Home> {
   }
 
   String nameOf(String link) {
-    try { return V2ray.parseFromURL(link).remark; } catch (_) { return 'Server'; }
+  try {
+    return V2ray.parseFromURL(link).remark;
+  } catch (_) {
+    return link;
+  }
   }
 
   Future<void> toggle() async {
