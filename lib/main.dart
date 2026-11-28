@@ -19,7 +19,7 @@ class _HomeState extends State<Home> {
   bool _isManualStop = false;
   String status = 'Ready';
   String up = '0 B/s', down = '0 B/s', time = '00:00:00';
-  Map<String, String> pings = {};
+  Map<String, int> pings = {};
   Timer? timer;
   DateTime? startTime;
   
