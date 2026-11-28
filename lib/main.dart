@@ -27,7 +27,6 @@ class _HomeState extends State<Home> {
   @override
   void initState() {
     super.initState();
-    v2ray = V2ray(onStatusChanged: (s) {
       v2ray.onStatusChanged.listen((s) {
   if (!mounted) return;
   setState(() {
@@ -190,10 +189,6 @@ await HomeWidget.updateWidget(name: 'UzzWidgetProvider', androidName: 'UzzWidget
       } catch (_) { setState(() { pings[link] = 'fail'; }); }
     }
   }
-  String nameOf(String s) {
-  final parts = s.split(':');
-  return parts.isNotEmpty ? parts[0] : s;
-}
 
 void save() {
   _save();
