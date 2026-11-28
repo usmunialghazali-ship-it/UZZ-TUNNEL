@@ -27,7 +27,7 @@ class _HomeState extends State<Home> {
   @override
   void initState() {
     super.initState();
-      v2ray.onStatusChanged.listen((s) {
+      v2ray = V2ray(onStatusChanged: (s) {
   if (!mounted) return;
   setState(() {
     if (s.state.toLowerCase() == 'connected') {
