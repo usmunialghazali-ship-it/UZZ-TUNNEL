@@ -242,7 +242,7 @@ child: Icon(connecting ? Icons.hourglass_top : Icons.power_settings_new, color: 
               _stat('UP', up), _stat('DOWN', down), _stat('TIME', time),
             ]),
             const SizedBox(height: 8),
-            Text(servers[selected.clamp(0, servers.length - 1)],style:const Texstyle(color: color.white)),
+            Text(servers[selected.clamp(0, servers.length - 1)],style:const TexStyle(Colors: color.white)),
           ])),
         Expanded(child: ListView.builder(itemCount: servers.length, itemBuilder: (_, i) => ListTile(
           onTap: () => setState(() => selected = i),
@@ -250,7 +250,7 @@ child: Icon(connecting ? Icons.hourglass_top : Icons.power_settings_new, color: 
           title: Text(nameOf(servers[i]), style: const TextStyle(color: Colors.white)),
           subtitle: Text(servers[i].length > 40 ? '${servers[i].substring(0, 40)}...' : servers[i], style: const TextStyle(color: Colors.white54, fontSize: 11)),
           trailing: Row(mainAxisSize: MainAxisSize.min, children: [
-            Text('${`pings[servers[i]] ?? '-- ms', style: const TextStyle(color: Colors.white70)),
+            Text('${`pings[servers[i]] ?? '-- ms'}, style: const TextStyle(color: Colors.white70)),
             IconButton(onPressed: () => _remove(i), icon: const Icon(Icons.delete, color: Colors.red)),
           ]),
         ))),
