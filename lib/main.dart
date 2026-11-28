@@ -206,7 +206,7 @@ void save() {
     servers.removeAt(i);
     pings.remove(removed);
     if (selected == i) {
-      selected = -1;
+      selected = servers.isEmpty ? -1 : 0;
     } else if (selected > i) {
       selected--;
     }
