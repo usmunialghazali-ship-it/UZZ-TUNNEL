@@ -247,7 +247,7 @@ child: Icon(connecting ? Icons.hourglass_top : Icons.power_settings_new, color: 
           subtitle: Text(servers[i].length > 40 ? '${servers[i].substring(0, 40)}...' : servers[i], style: const TextStyle(color: Colors.white54, fontSize: 11)),
           trailing: Row(mainAxisSize: MainAxisSize.min, children: [
             Text(pings[servers[i]] ?? '-- ms', style: const TextStyle(color: Colors.white70)),
-            IconButton(onPressed: () { setState(() { servers.removeAt(i); }); _save(); }, icon: const Icon(Icons.delete, color: Colors.red)),
+            IconButton(onPressed: () => _remove(i), icon: const Icon(Icons.delete, color: Colors.red)),
           ]),
         ))),
       ]),
