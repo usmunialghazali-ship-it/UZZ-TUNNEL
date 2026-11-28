@@ -159,10 +159,11 @@ await HomeWidget.updateWidget(name: 'UzzWidgetProvider', androidName: 'UzzWidget
     timer?.cancel();
     timer = null;
     try { await v2ray.stopV2Ray(); } catch (_) {}
-    setState(() { connecting = false; connected = false; status = 'Ready'; });
-  }
+    setState(() { connecting = false; connected = false; status = 'Ready'; });    setState(() { connecting = false; connected = false; status = 'Ready'; });
     await HomeWidget.saveWidgetData<String>('status', 'Terputus');
-await HomeWidget.updateWidget(name: 'UzzWidgetProvider', androidName: 'UzzWidgetProvider');
+    await HomeWidget.updateWidget(name: 'UzzWidgetProvider', androidName: 'UzzWidgetProvider');
+  }
+  }
   }
   void addServer() {
     final c = TextEditingController();
