@@ -242,7 +242,7 @@ child: Icon(connecting ? Icons.hourglass_top : Icons.power_settings_new, color: 
               _stat('UP', up), _stat('DOWN', down), _stat('TIME', time),
             ]),
             const SizedBox(height: 8),
-            Text(servers[selected.clamp(0, servers.length - 1)],style:const TexStyle(Colors: color.white)),
+            Text(servers[selected.clamp(0, servers.length - 1)],style:const TexStyle(colors: Colors.white)),
           ])),
         Expanded(child: ListView.builder(itemCount: servers.length, itemBuilder: (_, i) => ListTile(
           onTap: () => setState(() => selected = i),
