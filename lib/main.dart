@@ -54,9 +54,10 @@ class _HomePageState extends State<HomePage> {
           connecting = false;
           connected = false;
           timer?.cancel();
-        }
-      });
-    };
+            }
+  });
+  },
+);
   }
 
   String fmt(int s) {
