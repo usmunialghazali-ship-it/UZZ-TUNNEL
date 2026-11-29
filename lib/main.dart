@@ -203,7 +203,7 @@ await v2ray.startV2Ray(
                         height: 72,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: connected ? Colors.green : const Color(0xFF2A2A2A),
+                          color: connected ? Colors.green : Colors.grey.shade800,
                         ),
                         child: Icon(Icons.power_settings_new, size: 36, color: connected ? Colors.white : Colors.grey),
                       ),
