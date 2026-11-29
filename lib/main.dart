@@ -49,7 +49,7 @@ class _HomeState extends State<Home> {
     } else if (s.state.toLowerCase() == 'disconnected') {
       timer?.cancel();
       startTime = null;
-      status = _isManualStop ? 'Ready' : 'Error: Core disconnected - config / server ditolak';
+      status = 'Error: Core disconnected - TEST';
 connecting = false;
 connected = false;
       up = '0 B/s';
