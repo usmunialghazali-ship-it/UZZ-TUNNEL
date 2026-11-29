@@ -102,8 +102,9 @@ class _HomePageState extends State<HomePage> {
     });
     return;
   }
-  final parsed = V2RayURL.parseFromURL(rawLink);
+  final parsed = FlutterV2ry.parseFromURL(rawLink);
   await v2ray.startV2Ray(
+    remark: names[selected],
   config: parsed.getFullConfiguration(),
   proxyOnly: false,
 );
