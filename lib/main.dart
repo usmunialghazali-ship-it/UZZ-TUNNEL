@@ -1,26 +1,14 @@
 import 'dart:async';
-import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:flutter_v2ray_client/flutter_v2ray.dart';
+import 'package:flutter/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:flutter_v2ray/flutter_v2ray.dart';
 
-void main() => runApp(const UzzApp());
-
-class UzzApp extends StatelessWidget {
-  const UzzApp({super.key});
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData.dark(),
-      home: const HomePage(),
-    );
-  }
-}
-
-class ConfigItem {
-  final String name;
-  final String link;
-  ConfigItem(this.name, this.link);
+void main() {
+  runApp(const MaterialApp(
+    debugShowCheckedModeBanner: false,
+    home: HomePage(),
+  ));
 }
 
 class HomePage extends StatefulWidget {
@@ -30,168 +18,152 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  late final V2ray v2ray;
-  String status = 'Ready';
+  final List<String> names = [];
+  final List<String> links = [];
+  int selected = -1;
   bool connected = false;
   bool connecting = false;
-  int selected = 0;
-  int seconds = 0;
-  int up = 0;
-int down = 0;
+  String status = 'Ready';
   Timer? timer;
-  List<ConfigItem> configs = [];
+  late final FlutterV2ray v2ray;
 
   @override
   void initState() {
     super.initState();
-    v2ray = V2ray(
-  onStatusChanged: (s) {
-  if (!mounted) return;
-  setState(() {
-    status = s.state;
-connected = s.state == 'Connected';
-up = s.uploadSpeed;
-down = s.downloadSpeed;
-    if (connected) {
-      connecting = false;
-      timer?.cancel();
-      seconds = 0;
-      timer = Timer.periodic(Duration(seconds: 1), (_) {
+    v2ray = FlutterV2ray(
+      onStatusChanged: (s) {
         if (!mounted) return;
-        setState(() { seconds++; });
-      });
-    }
-    if (s.state == 'Disconnected' || s.state == 'Error') {
-      connecting = false;
-      connected = false;
-      timer?.cancel();
-    }
-  });
-},
-);
+        setState(() {
+          connected = s.state == 'Connected';
+          status = s.state;
+        });
+      },
+    );
+    _load();
   }
 
-  String fmt(int s) {
-    final h = (s ~/ 3600).toString().padLeft(2, '0');
-    final m = ((s % 3600) ~/ 60).toString().padLeft(2, '0');
-    final d = (s % 60).toString().padLeft(2, '0');
-    return '$h:$m:$d';
+  @override
+  void dispose() {
+    timer?.cancel();
+    super.dispose();
   }
 
-  Future<void> toggle() async {
-    if (configs.isEmpty) {
-      setState(() => status = 'Error: Belum ada config');
+  Future<void> _load() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (!mounted) return;
+    setState(() {
+      names.clear();
+      links.clear();
+      names.addAll(prefs.getStringList('names') ?? []);
+      links.addAll(prefs.getStringList('links') ?? []);
+      if (names.isEmpty) {
+        names.add('Config 1');
+        links.add('');
+      }
+      selected = 0;
+    });
+  }
+
+  Future<void> _save() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList('names', names);
+    await prefs.setStringList('links', links);
+  }
+
+  Future<void> _toggle() async {
+    if (selected < 0 || selected >= links.length) return;
+    if (links[selected].isEmpty) {
+      setState(() => status = 'Isi link config dulu');
       return;
     }
-    if (connected || connecting || status == 'Connected') (
-      try { await v2ray.stopV2Ray(); } catch (_) {}
+    if (connected || connecting) {
+      await v2ray.stopV2Ray();
+      if (!mounted) return;
       setState(() {
-        status = 'Ready';
         connected = false;
         connecting = false;
+        status = 'Disconnected';
       });
-      timer?.cancel();
       return;
     }
-
     setState(() {
       connecting = true;
       status = 'Connecting...';
     });
-
     try {
-      final link = configs[selected].link.trim();
-      final parsed = V2ray.parseFromURL(link);
-      final fullConfig = parsed.getFullConfiguration();
-
-      await v2ray.initialize();
-if (!await v2ray.requestPermission()) {
-  setState(() {
-    connecting = false;
-    status = 'Permission ditolak';
-  });
-  return;
-}
-await v2ray.startV2Ray(
-  remark: configs[selected].name,
-  config: fullConfig,
-);
-
-      // Kalo 5 detik ga ada kabar Connected, anggap gagal
-      Future.delayed(const Duration(seconds: 5), () {
-        if (mounted && connecting && !connected) {
-          setState(() {
-            status = 'Error: Core tidak merespon, cek config / izin VPN';
-            connecting = false;
-          });
-        }
-      });
-
+      await v2ray.startV2Ray(
+        remark: names[selected],
+        config: links[selected],
+        proxyOnly: false,
+        bypassLan: false,
+      );
       timer?.cancel();
-timer = Timer.periodic(const Duration(seconds: 1), (_) {
-  if (mounted) setState(() { seconds++; });
-});
+      timer = Timer.periodic(const Duration(seconds: 1), (_) {
+        if (!mounted) return;
+      });
       if (!mounted) return;
       setState(() {
-        status = 'Timeout - tidak terhubung';
+        connected = true;
         connecting = false;
-        connected = false;
+        status = 'Connected';
       });
-        } catch (e) {
-    if (!mounted) return;
-    setState(() {
-      status = 'Error: $e';
-      connecting = false;
-    });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        connecting = false;
+        status = 'Error: $e';
+      });
     }
   }
 
-  void addConfig() {
+  Future<void> _addConfig() async {
     final nameC = TextEditingController();
     final linkC = TextEditingController();
-    showDialog(
+    final ok = await showDialog<bool>(
       context: context,
-      builder: (_) => AlertDialog(
+      builder: (ctx) => AlertDialog(
         title: const Text('Tambah Config'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             TextField(controller: nameC, decoration: const InputDecoration(labelText: 'Nama')),
-            TextField(controller: linkC, decoration: const InputDecoration(labelText: 'vmess:// / vless:// / trojan://')),
+            TextField(controller: linkC, decoration: const InputDecoration(labelText: 'Link VLESS / VMESS')),
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Batal')),
-          TextButton(
-            onPressed: () {
-              if (linkC.text.trim().isEmpty) return;
-              setState(() {
-                configs.add(ConfigItem(nameC.text.trim().isEmpty ? 'Config ${configs.length + 1}' : nameC.text.trim(), linkC.text.trim()));
-                selected = configs.length - 1;
-                status = 'Ready';
-              });
-              Navigator.pop(context);
-            },
-            child: const Text('Simpan'),
-          ),
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Batal')),
+          TextButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Simpan')),
         ],
       ),
     );
+    if (ok != true) return;
+    if (nameC.text.isEmpty || linkC.text.isEmpty) return;
+    setState(() {
+      names.add(nameC.text);
+      links.add(linkC.text);
+      selected = names.length - 1;
+      status = 'Ready';
+    });
+    await _save();
   }
 
   @override
   Widget build(BuildContext context) {
+    final selectedName = (selected >= 0 && selected < names.length) ? names[selected] : '-';
     return Scaffold(
       backgroundColor: const Color(0xFF121212),
       appBar: AppBar(
         title: const Text('UZZ TUNNEL'),
-        backgroundColor: const Color(0xFF121212),
-        actions: [IconButton(icon: const Icon(Icons.refresh), onPressed: () => setState(() => status = 'Ready'))],
+        backgroundColor: const Color(0xFF1F1F1F),
+        actions: [
+          IconButton(icon: const Icon(Icons.refresh), onPressed: _load),
+          IconButton(icon: const Icon(Icons.add), onPressed: _addConfig),
+        ],
       ),
       body: Column(
         children: [
           Container(
-            margin: const EdgeInsets.all(16),
+            margin: const EdgeInsets.all(12),
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(color: const Color(0xFF1E1E1E), borderRadius: BorderRadius.circular(16)),
             child: Column(
@@ -199,62 +171,55 @@ timer = Timer.periodic(const Duration(seconds: 1), (_) {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Expanded(
-                      child: Text(
-                        status,
-                        style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
-                      ),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text('STATUS', style: TextStyle(color: Colors.white70, fontSize: 12)),
+                        Text(status, style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
+                        Text(selectedName, style: const TextStyle(color: Colors.white70)),
+                      ],
                     ),
                     InkWell(
-                      onTap: toggle,
+                      onTap: _toggle,
                       child: Container(
                         width: 72,
                         height: 72,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: connected ? Colors.green : Colors.grey.shade800,
-                        ),
-                        child: Icon(Icons.power_settings_new, size: 36, color: connected ? Colors.white : Colors.grey),
+                        decoration: const BoxDecoration(color: Colors.orange, shape: BoxShape.circle),
+                        child: Icon(connected ? Icons.stop : Icons.play_arrow, color: Colors.white, size: 36),
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(height: 16),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: [
-                    Column(children: [const Text('UP', style: TextStyle(color: Colors.grey)), Text(connected ? 'Connected' : '0 B/s')]),
-                    Column(children: [const Text('DOWN', style: TextStyle(color: Colors.grey)), Text(connected ? 'Connected' : '0 B/s')]),
-                    Column(children: [const Text('TIME', style: TextStyle(color: Colors.grey)), Text(fmt(seconds), style: const TextStyle(fontWeight: FontWeight.bold))]),
-                  ],
-                ),
-                if (configs.isNotEmpty) ...[
-                  const SizedBox(height: 12),
-                  Text(configs[selected].name, style: const TextStyle(color: Colors.grey, fontSize: 12)),
-                ],
               ],
             ),
           ),
           Expanded(
             child: ListView.builder(
-              itemCount: configs.length,
-              itemBuilder: (_, i) => ListTile(
-                leading: Icon(Icons.circle, color: i == selected ? Colors.green : Colors.grey, size: 16),
-                title: Text(configs[i].name),
-                subtitle: Text(configs[i].link, maxLines: 1, overflow: TextOverflow.ellipsis),
-                trailing: IconButton(
-                  icon: const Icon(Icons.delete, color: Colors.red),
-                  onPressed: () => setState(() => configs.removeAt(i)),
-                ),
-                onTap: () => setState(() => selected = i),
-              ),
+              itemCount: names.length,
+              itemBuilder: (ctx, i) {
+                final isSel = i == selected;
+                return ListTile(
+                  leading: Icon(Icons.vpn_lock, color: isSel ? Colors.orange : Colors.white54),
+                  title: Text(names[i], style: TextStyle(color: isSel ? Colors.orange : Colors.white)),
+                  subtitle: Text(links[i].isEmpty ? 'Kosong' : 'Config tersimpan', style: const TextStyle(color: Colors.white54)),
+                  trailing: IconButton(
+                    icon: const Icon(Icons.copy, color: Colors.white54),
+                    onPressed: () {
+                      Clipboard.setData(ClipboardData(text: links[i]));
+                      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Disalin')));
+                    },
+                  ),
+                  onTap: () {
+                    setState(() {
+                      selected = i;
+                      status = 'Ready';
+                    });
+                  },
+                );
+              },
             ),
           ),
         ],
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: addConfig,
-        child: const Icon(Icons.add),
       ),
     );
   }
