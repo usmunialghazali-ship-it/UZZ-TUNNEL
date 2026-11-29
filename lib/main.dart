@@ -30,9 +30,7 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  final v2ray = V2ray(
-    onStatusChanged: (s) {},
-  );
+  late final V2ray v2ray;
   String status = 'Ready';
   bool connected = false;
   bool connecting = false;
@@ -46,7 +44,7 @@ class _HomePageState extends State<HomePage> {
     super.initState();
     v2ray.onStatusChanged = (s) {
       if (!mounted) return;
-      setState(() {
+      v2ray.onStatusChanged = (s) {
         status = s.state;
         connected = s.state == 'Connected';
         if (connected) connecting = false;
