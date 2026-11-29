@@ -36,6 +36,8 @@ class _HomePageState extends State<HomePage> {
   bool connecting = false;
   int selected = 0;
   int seconds = 0;
+  int up = 0;
+int down = 0;
   Timer? timer;
   List<ConfigItem> configs = [];
 
