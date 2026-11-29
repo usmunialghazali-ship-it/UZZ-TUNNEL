@@ -230,7 +230,7 @@ timer = Timer.periodic(const Duration(seconds: 1), (_) {
                 ),
                 if (configs.isNotEmpty) ...[
                   const SizedBox(height: 12),
-                  Text(configs[selected].link, style: const TextStyle(color: Colors.grey, fontSize: 12)),
+                  Text(configs[selected].name, style: const TextStyle(color: Colors.grey, fontSize: 12)),
                 ],
               ],
             ),
