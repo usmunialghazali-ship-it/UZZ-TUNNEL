@@ -25,12 +25,12 @@ class _HomePageState extends State<HomePage> {
   bool connecting = false;
   String status = 'Ready';
   Timer? timer;
-  late final FlutterV2ray v2ray;
+  late final V2ray v2ray;
 
   @override
   void initState() {
     super.initState();
-    v2ray = FlutterV2ray(
+    v2ray = V2ray(
       onStatusChanged: (s) {
         if (!mounted) return;
         setState(() {
