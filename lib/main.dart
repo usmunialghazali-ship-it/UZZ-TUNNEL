@@ -44,18 +44,26 @@ class _HomePageState extends State<HomePage> {
     super.initState();
     v2ray = V2ray(
   onStatusChanged: (s) {
-    if (!mounted) return;
-    setState(() {
-        status = s.state;
-        connected = s.state == 'Connected';
-        if (connected) connecting = false;
-        if (s.state == 'Disconnected' || s.state.contains('Error')) {
-          connecting = false;
-          connected = false;
-          timer?.cancel();
-            }
+  if (!mounted) return;
+  setState(() {
+    status = s.state;
+    connected = s.state == 'Connected';
+    if (connected) {
+      connecting = false;
+      timer?.cancel();
+      seconds = 0;
+      timer = Timer.periodic(Duration(seconds: 1), (_) {
+        if (!mounted) return;
+        setState(() { seconds++; });
+      });
+    }
+    if (s.state == 'Disconnected' || s.state == 'Error') {
+      connecting = false;
+      connected = false;
+      timer?.cancel();
+    }
   });
-  },
+},
 );
   }
 
