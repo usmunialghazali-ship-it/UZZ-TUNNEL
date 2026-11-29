@@ -219,7 +219,7 @@ class _HomePageState extends State<HomePage> {
                       child: Container(
                         width: 72,
                         height: 72,
-                        decoration: BoxDecoration(color: connected ? const Color(0xFF00E676) : Colors.grey, shape: BoxShape.circle),
+                        decoration: BoxDecoration(color: connected ? const Color(4CAF50) : Colors.grey, shape: BoxShape.circle),
                         child: Icon(connected ? Icons.stop : Icons.play_arrow, color: Colors.white, size: 36),
                       ),
                     ),
