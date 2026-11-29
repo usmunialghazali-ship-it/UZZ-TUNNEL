@@ -92,14 +92,18 @@ class _HomePageState extends State<HomePage> {
       final parsed = V2RayURL.parseFromURL(link);
       final fullConfig = parsed.getFullConfiguration();
 
-      await v2ray.initializeV2Ray(
-        fullConfig: fullConfig,
-        remark: configs[selected].name,
-      );
-
-      // Kasih jeda biar core beneran siap
-      await Future.delayed(const Duration(milliseconds: 500));
-      await v2ray.startV2Ray();
+      await v2ray.initialize();
+if (!await v2ray.requestPermission()) {
+  setState(() {
+    connecting = false;
+    status = 'Permission ditolak';
+  });
+  return;
+}
+await v2ray.startV2Ray(
+  remark: configs[selected].name,
+  config: fullConfig,
+);
 
       // Kalo 5 detik ga ada kabar Connected, anggap gagal
       Future.delayed(const Duration(seconds: 5), () {
