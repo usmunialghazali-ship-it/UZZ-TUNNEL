@@ -93,6 +93,7 @@ class _HomePageState extends State<HomePage> {
     try {
       final parsed = V2ray.parseFromURL(links[selected]);
 await v2ray.startV2Ray(
+  remark: names[selected]
   config: parsed.getFullConfiguration(),
   proxyOnly: false,
 );
