@@ -34,7 +34,7 @@ class _HomePageState extends State<HomePage> {
       onStatusChanged: (s) {
         if (!mounted) return;
         setState(() {
-          connected = s.state == 'Connected';
+          connected = s.state.toUpperCase() == 'CONNECTED';
           status = s.state;
         });
       },
