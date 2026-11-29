@@ -223,12 +223,20 @@ class _HomePageState extends State<HomePage> {
                   title: Text(names[i], style: TextStyle(color: isSel ? Colors.orange : Colors.white)),
                   subtitle: Text(links[i].isEmpty ? 'Kosong' : 'Config tersimpan', style: const TextStyle(color: Colors.white54)),
                   trailing: IconButton(
-                    icon: const Icon(Icons.copy, color: Colors.white54),
-                    onPressed: () {
-                      Clipboard.setData(ClipboardData(text: links[i]));
-                      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Disalin')));
-                    },
-                  ),
+  icon: const Icon(Icons.delete, color: Colors.red),
+  onPressed: () {
+    setState(() {
+      names.removeAt(i);
+      links.removeAt(i);
+      if (selected == i) {
+        selected = -1;
+      } else if (selected > i) {
+        selected--;
+      }
+    });
+    _save();
+  },
+),
                   onTap: () {
                     setState(() {
                       selected = i;
