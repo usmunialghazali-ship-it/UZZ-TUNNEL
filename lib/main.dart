@@ -185,8 +185,14 @@ class _HomePageState extends State<HomePage> {
 ),
         backgroundColor: const Color(0xFF1F1F1F),
         actions: [
-          IconButton(icon: const Icon(Icons.refresh, color: Colors.white, size: 28), onPressed: _load
-IconButton(icon: const Icon(Icons.add, color: Colors.white, size: 30), onPressed: _addConfig),
+                  IconButton(
+          onPressed: _load,
+          icon: const Icon(Icons.refresh, color: Colors.white, size: 28),
+        ),
+        IconButton(
+          onPressed: _addConfig,
+          icon: const Icon(Icons.add, color: Colors.white, size: 30),
+        ),
         ],
       ),
       body: Column(
