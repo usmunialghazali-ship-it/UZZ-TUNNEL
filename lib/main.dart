@@ -49,7 +49,9 @@ int down = 0;
   if (!mounted) return;
   setState(() {
     status = s.state;
-    connected = s.state == 'Connected';
+connected = s.state == 'Connected';
+up = s.uploadSpeed;
+down = s.downloadSpeed;
     if (connected) {
       connecting = false;
       timer?.cancel();
@@ -125,18 +127,10 @@ await v2ray.startV2Ray(
         }
       });
 
-      timer?.cancel();
-      timer = Timer.periodic(const Duration(seconds: 1), (_) async {
-  if (!connected || !mounted) return;
-  try {
-    final d = await v2ray.getDownloadSpeed();
-    final u = await v2ray.getUploadSpeed();
-    if (mounted) setState(() { seconds++; down = d; up = u; });
-  } catch (_) {
-    if (mounted) setState(() => seconds++);
-  }
+      timer?.cancel():
+timer = Timer.periodic(const Duration(seconds: 1), (_) {
+  if (mounted) setState(() { seconds++; });
 });
-    } catch (e) {
       if (!mounted) return;
       setState(() {
         status = 'Error: $e';
