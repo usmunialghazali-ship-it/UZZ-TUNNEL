@@ -89,7 +89,7 @@ class _HomePageState extends State<HomePage> {
 
     try {
       final link = configs[selected].link.trim();
-      final parsed = V2Ray.parseFromURL(link);
+      final parsed = V2ray.parseFromURL(link);
       final fullConfig = parsed.getFullConfiguration();
 
       await v2ray.initialize();
