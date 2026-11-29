@@ -127,7 +127,7 @@ await v2ray.startV2Ray(
         }
       });
 
-      timer?.cancel():
+      timer?.cancel();
 timer = Timer.periodic(const Duration(seconds: 1), (_) {
   if (mounted) setState(() { seconds++; });
 });
