@@ -173,6 +173,8 @@ class _HomePageState extends State<HomePage> {
     return Scaffold(
       backgroundColor: const Color(0xFF121212),
       appBar: AppBar(
+          iconTheme: const IconThemeData(color: Colors.white, size: 28),
+  actionsIconTheme: const IconThemeData(color: Colors.white, size: 28),
         title: const Text(
   'UZZ TUNNEL',
   style: TextStyle(
