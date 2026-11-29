@@ -91,12 +91,11 @@ class _HomePageState extends State<HomePage> {
       status = 'Connecting...';
     });
     try {
-      await v2ray.startV2Ray(
-        remark: names[selected],
-        config: links[selected],
-        proxyOnly: false,
-        bypassLan: false,
-      );
+      final parsed = V2ray.parseFromURL(links[selected]);
+await v2ray.startV2Ray(
+  config: parsed.getFullConfiguration(),
+  proxyOnly: false,
+);
       timer?.cancel();
       timer = Timer.periodic(const Duration(seconds: 1), (_) {
         if (!mounted) return;
