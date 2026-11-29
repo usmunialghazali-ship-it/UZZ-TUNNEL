@@ -83,8 +83,8 @@ down = s.downloadSpeed;
       setState(() => status = 'Error: Belum ada config');
       return;
     }
-    if (connected || connecting) {
-      await v2ray.stopV2Ray();
+    if (connected || connecting || status == 'Connected') (
+      try { await v2ray.stopV2Ray(); } catch (_) {}
       setState(() {
         status = 'Ready';
         connected = false;
