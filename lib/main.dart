@@ -133,10 +133,16 @@ timer = Timer.periodic(const Duration(seconds: 1), (_) {
 });
       if (!mounted) return;
       setState(() {
-        status = 'Error: $e';
+        status = 'Timeout - tidak terhubung';
         connecting = false;
         connected = false;
       });
+        } catch (e) {
+    if (!mounted) return;
+    setState(() {
+      status = 'Error: $e';
+      connecting = false;
+    });
     }
   }
 
