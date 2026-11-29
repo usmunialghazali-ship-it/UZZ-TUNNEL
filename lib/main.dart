@@ -102,7 +102,16 @@ class _HomePageState extends State<HomePage> {
     });
     return;
   }
-  final  parsed = V2ray.parseFromURL(rawLink);
+    final granted = await v2ray.requestPermission();
+  if (!granted) {
+    setState(() {
+      connecting = false;
+      status = 'Izin VPN ditolak';
+    });
+    return;
+  }
+      
+      final  parsed = V2ray.parseFromURL(rawLink);
   await v2ray.startV2Ray(
     remark: names[selected],
   config: parsed.getFullConfiguration(),
