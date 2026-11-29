@@ -230,7 +230,7 @@ void save() {
           decoration: BoxDecoration(color: const Color(0xFF1E1E1E), borderRadius: BorderRadius.circular(16)),
           child: Column(children: [
             Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-            Text(status, style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+            Text(status, style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
 GestureDetector(
 onTap: toggle,
 child: Container(
