@@ -91,9 +91,19 @@ class _HomePageState extends State<HomePage> {
       status = 'Connecting...';
     });
     try {
-      final parsed = V2ray.parseFromURL(links[selected]);
-await v2ray.startV2Ray(
-  remark: names[selected],
+  final rawLink = links[selected].trim();
+  if (!rawLink.startsWith('vmess://') &&
+      !rawLink.startsWith('vless://') &&
+      !rawLink.startsWith('trojan://') &&
+      !rawLink.startsWith('ss://')) {
+    setState(() {
+      connecting = false;
+      status = 'Config tidak valid';
+    });
+    return;
+  }
+  final parsed = V2RayURL.parseFromURL(rawLink);
+  await v2ray.startV2Ray(
   config: parsed.getFullConfiguration(),
   proxyOnly: false,
 );
