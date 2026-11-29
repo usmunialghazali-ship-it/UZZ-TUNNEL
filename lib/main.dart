@@ -42,9 +42,10 @@ class _HomePageState extends State<HomePage> {
   @override
   void initState() {
     super.initState();
-    v2ray.onStatusChanged = (s) {
-      if (!mounted) return;
-      v2ray.onStatusChanged = (s) {
+    v2ray = V2ray(
+  onStatusChanged: (s) {
+    if (!mounted) return;
+    setState(() {
         status = s.state;
         connected = s.state == 'Connected';
         if (connected) connecting = false;
