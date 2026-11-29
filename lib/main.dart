@@ -19,7 +19,7 @@ class _HomeState extends State<Home> {
   bool _isManualStop = false;
   String status = 'Ready';
   String up = '0 B/s', down = '0 B/s', time = '00:00:00';
-  Map<String, int> pings = {};
+  Map<String,String> pings = {};
   Timer? timer;
   DateTime? startTime;
   
@@ -242,7 +242,7 @@ child: Icon(connecting ? Icons.hourglass_top : Icons.power_settings_new, color: 
               _stat('UP', up), _stat('DOWN', down), _stat('TIME', time),
             ]),
             const SizedBox(height: 8),
-            Text(servers[selected.clamp(0, servers.length - 1)],style:const TexStyle(color: Colors.white)),
+            Text(servers[selected.clamp(0, servers.length - 1)],style: TexStyle(color: Colors.white)),
           ])),
         Expanded(child: ListView.builder(itemCount: servers.length, itemBuilder: (_, i) => ListTile(
           onTap: () => setState(() => selected = i),
