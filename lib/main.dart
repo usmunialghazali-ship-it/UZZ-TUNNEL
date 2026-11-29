@@ -30,7 +30,7 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  final v2ray = FlutterV2ray(
+  final v2ray = V2ray(
     onStatusChanged: (s) {},
   );
   String status = 'Ready';
