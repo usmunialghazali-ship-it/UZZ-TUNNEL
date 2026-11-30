@@ -227,8 +227,6 @@ Future<void> _pingAll() async {
         ],
       ),
       body: Container(color:Colors.black,width:double.infinity,height:double.infinity,child:Column(
-        color: Color(0xFF121212),
-        child: Column(
         children: [             
           Container(
             margin: const EdgeInsets.all(12),
