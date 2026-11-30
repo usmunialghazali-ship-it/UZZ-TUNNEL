@@ -211,7 +211,7 @@ class _HomePageState extends State<HomePage> {
                       children: [
                         const Text('STATUS', style: TextStyle(color: Colors.white70, fontSize: 12)),
                         Text(status, style: TextStyle(color: connected ? Color(0xFF00E676) : Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
-                        Text(selectedName, style: const TextStyle(color: Colors.white70)),
+                        Text(selectedName ?? 'Pilih server', style: const TextStyle(color: Colors.white70)),
                       ],
                     ),
                     InkWell(
