@@ -235,7 +235,7 @@ class _HomePageState extends State<HomePage> {
                 final isSel = i == selected;
                 return ListTile(
                   leading: Icon(Icons.vpn_lock, color: isSel ? Color(0xFF4CAF50) : Colors.white54),
-                  title: Text(names[i], style: TextStyle(color: isSel ? Color(0xFF4CAF50) : Colors.white)),
+                  title: Text(names[i], style: TextStyle(color: Colors white, fontWeight: FontWeight bold)), 
                   subtitle: Text(links[i].isEmpty ? 'Kosong' : 'Config tersimpan', style: const TextStyle(color: Colors.white54)),
                   trailing: IconButton(
   icon: const Icon(Icons.delete, color: Colors.red),
