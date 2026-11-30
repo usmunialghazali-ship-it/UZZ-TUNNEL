@@ -102,10 +102,9 @@ upText = status.upload.toString();
 
   Future<void> toggleConnect() async {
     if (isConnected) {
-  setState(() { isConnected = false; statusText = "VPN Terputus"; isConnecting = false; });
-  await v2ray.stopV2Ray();
-  return;
-    }
+      await v2ray.stopV2Ray();
+      setState(() { isConnected = false; statusText = "VPN Terputus"; });
+      return;
     }
     if (currentLink.isEmpty) { ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Import config dulu!"))); return; }
     try {
@@ -131,7 +130,7 @@ upText = status.upload.toString();
       content: Column(mainAxisSize: MainAxisSize.min, children: [
         TextField(controller: importCtrl, maxLines: 5, decoration: InputDecoration(hintText: "Tempel vless:// / vmess:// / trojan://", border: OutlineInputBorder())),
         SizedBox(height: 10),
-        ElevatedButton.icon(onPressed: () async { var d = await Clipboard.getData('text/plain'); if (d?.text != null) importCtrl.text = d!.text!; }, icon: Icon(Icons.paste), label: Text("Tempel")),
+        ElevatedButton.icon(onPressed: () async { var d = await Clipboard.getData('text/plain'); if (d?.text != null) importCtrl.text = d!.text!; }, icon: Icon(Icons.paste), label: Text("Tempel dari Clipboard")),
       ]),
       actions: [
         TextButton(onPressed: () => Navigator.pop(context), child: Text("Batal")),
