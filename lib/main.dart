@@ -226,8 +226,8 @@ Future<void> _pingAll() async {
         ),
         ],
       ),
-      body: Column(
-        children: [
+      body: Container(color:Colors.black,width:double.infinity,height:double.infinity,child:Column
+      children: [             
           Container(
             margin: const EdgeInsets.all(12),
             padding: const EdgeInsets.all(16),
