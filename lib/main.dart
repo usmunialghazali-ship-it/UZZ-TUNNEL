@@ -168,6 +168,7 @@ Future<void> _pingAll() async {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
+        backgroundColor: Color(0xFF1E1E1E),
         title: const Text('Tambah Config'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
