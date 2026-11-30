@@ -42,6 +42,7 @@ class _HomePageState extends State<HomePage> {
       },
     );
     _load();
+    _pingAll();
   }
 
   @override
