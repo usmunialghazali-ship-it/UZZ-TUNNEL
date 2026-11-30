@@ -101,27 +101,32 @@ upText = status.upload.toString();
   }
 
   Future<void> toggleConnect() async {
-    if (isConnected) {
-      await v2ray.stopV2Ray();
-      setState(() { isConnected = false; statusText = "VPN Terputus"; });
-      return;
-    }
-    if (currentLink.isEmpty) { ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Import config dulu!"))); return; }
-    try {
-      setState(() { isConnecting = true; statusText = "Menghubungkan..."; });
-      V2RayURL parser = V2ray.parseFromURL(currentLink);
-      bool perm = await v2ray.requestPermission();
-      if (!perm) { setState(() { isConnecting = false; statusText = "Izin VPN ditolak"; }); return; }
-      await v2ray.startV2Ray(
-        remark: parser.remark,
-        config: parser.getFullConfiguration(),
-        proxyOnly: false,
-      );
-      // Kalau berhasil, Android akan munculin icon kunci VPN di atas
-    } catch (e) {
-      setState(() { isConnecting = false; statusText = "Gagal: $e"; });
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Gagal connect: $e")));
-    }
+  if (isConnecting) return; // biar gak ke-klik 2x
+  if (isConnected) {
+    _sengajaMati = true;
+    setState(() { isConnected = false; isConnecting = false; statusText = "VPN Terputus"; });
+    await v2ray.stopV2Ray();
+    // tunggu 1 detik, baru buka kunci
+    await Future.delayed(Duration(seconds: 1));
+    _sengajaMati = false;
+    return;
+  }
+  if (currentLink.isEmpty) { ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Import config dulu!"))); return; }
+  try {
+    _sengajaMati = false;
+    setState(() { isConnecting = true; statusText = "Menghubungkan..."; });
+    V2RayURL parser = V2ray.parseFromURL(currentLink);
+    bool perm = await v2ray.requestPermission();
+    if (!perm) { setState(() { isConnecting = false; statusText = "Izin VPN ditolak"; }); return; }
+    await v2ray.startV2Ray(
+      remark: parser.remark,
+      config: parser.getFullConfiguration(),
+      proxyOnly: false,
+      bypassSubnets: [],
+    );
+  } catch (e) {
+    setState(() { isConnecting = false; statusText = "Gagal: $e"; });
+  }
   }
 
   void showImport() {
