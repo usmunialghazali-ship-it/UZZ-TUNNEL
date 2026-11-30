@@ -67,8 +67,8 @@ class _HomePageState extends State<HomePage> {
         isConnecting = status.state.toString().toLowerCase().contains("connecting");
         if (isConnected) {
           statusText = "VPN Terhubung";
-          downText = status.download ?? "0 B/s";
-          upText = status.upload ?? "0 B/s";
+          downText = status.download.toString();
+upText = status.upload.toString();
         } else if (isConnecting) {
           statusText = "Menghubungkan...";
         } else {
