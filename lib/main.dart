@@ -214,7 +214,7 @@ Future<void> _pingAll() async {
     letterSpacing: 2,
   ),
 ),
-        backgroundColor: const Color(0xFF1F1F),
+        backgroundColor: const Color(0xFF000000),
         actions: [
                   IconButton(
           onPressed: _load,
