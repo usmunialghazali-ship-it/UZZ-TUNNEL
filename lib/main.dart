@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -20,6 +21,7 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   final List<String> names = [];
   final List<String> links = [];
+  final List<String> pings = []:
   int selected = -1;
   bool connected = false;
   bool connecting = false;
@@ -61,9 +63,32 @@ class _HomePageState extends State<HomePage> {
         links.add('');
       }
       selected = 0;
+      pings.clear();
+pings.addAll(List.filled(links.length, '-'));
     });
   }
-
+Future<void> _pingAll() async {
+  for (int i = 0; i < links.length; i++) {
+    try {
+      String link = links[i];
+      String host = link.contains('@') ? link.split('@')[1].split(':')[0].split('?')[0].split('/')[0] : '';
+      if (host.isEmpty) continue;
+      final sw = Stopwatch()..start();
+      final socket = await Socket.connect(host, 443, timeout: Duration(seconds: 3));
+      socket.destroy();
+      sw.stop();
+      setState(() {
+        while (pings.length <= i) pings.add('-');
+        pings[i] = '${sw.elapsedMilliseconds}ms';
+      });
+    } catch (e) {
+      setState(() {
+        while (pings.length <= i) pings.add('-');
+        pings[i] = 'Timeout';
+      });
+    }
+  }
+}
   Future<void> _save() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setStringList('names', names);
@@ -236,13 +261,14 @@ class _HomePageState extends State<HomePage> {
                 return ListTile(
                   leading: Icon(Icons.vpn_lock, color: isSel ? Color(0xFF4CAF50) : Colors.white54),
                   title: Text(names[i], style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-                  subtitle: Text(links[i].isEmpty ? 'Kosong' : 'Config tersimpan', style: const TextStyle(color: Colors.white54)),
+                  subtitle: Text('Ping: ${pings[i]}', style: const TextStyle(color: Colors.white54)),
                   trailing: IconButton(
   icon: const Icon(Icons.delete, color: Colors.red),
   onPressed: () {
     setState(() {
       names.removeAt(i);
       links.removeAt(i);
+      pings.removeAt(i);
       if (selected == i) {
         selected = -1;
       } else if (selected > i) {
