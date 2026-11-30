@@ -63,8 +63,9 @@ class _HomePageState extends State<HomePage> {
       print("V2Ray status: ${status.state} up:${status.upload} down:${status.download} dur:${status.duration}");
       if (!mounted) return;
       setState(() {
-        isConnected = status.state.toString().toLowerCase().contains("connected");
-        isConnecting = status.state.toString().toLowerCase().contains("connecting");
+        String s = status.state.toString().toLowerCase();
+isConnected = s.contains("connected") && !s.contains("disconnected");
+isConnecting = s.contains("connecting"):
         if (isConnected) {
           statusText = "VPN Terhubung";
           downText = status.download.toString();
