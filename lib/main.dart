@@ -173,8 +173,8 @@ Future<void> _pingAll() async {
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            TextField(controller: nameC, decoration: const InputDecoration(labelText: 'Nama')),
-            TextField(controller: linkC, decoration: const InputDecoration(labelText: 'Link VLESS / VMESS')),
+            TextField(controller: nameC, style: TextStyle(color: Colors.white), decoration: InputDecoration(labelText: 'Nama', labelStyle: TextStyle(color: Colors.white70))),
+            TextField(controller: linkC, style: TextStyle(color: Colors.white), decoration: InputDecoration(labelText: 'Link VLESS / VMESS', labelStyle: TextStyle(color: Colors.white70))),
           ],
         ),
         actions: [
