@@ -21,7 +21,7 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   final List<String> names = [];
   final List<String> links = [];
-  final List<String> pings = []:
+  final List<String> pings = [];
   int selected = -1;
   bool connected = false;
   bool connecting = false;
