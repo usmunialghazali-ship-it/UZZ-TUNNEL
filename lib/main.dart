@@ -102,9 +102,10 @@ upText = status.upload.toString();
 
   Future<void> toggleConnect() async {
     if (isConnected) {
-      await v2ray.stopV2Ray();
-      setState(() { isConnected = false; statusText = "VPN Terputus"; });
-      return;
+  setState(() { isConnected = false; statusText = "VPN Terputus"; isConnecting = false; });
+  await v2ray.stopV2Ray();
+  return;
+    }
     }
     if (currentLink.isEmpty) { ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Import config dulu!"))); return; }
     try {
