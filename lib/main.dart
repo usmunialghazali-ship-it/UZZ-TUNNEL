@@ -22,6 +22,7 @@ class _HomePageState extends State<HomePage> {
   late V2ray v2ray;
   bool isConnected = false;
   bool isConnecting = false;
+  bool _sengajaMati = false;
   String statusText = "VPN Terputus";
   List<String> links = [];
   int selected = 0;
@@ -63,6 +64,7 @@ class _HomePageState extends State<HomePage> {
       print("V2Ray status: ${status.state} up:${status.upload} down:${status.download} dur:${status.duration}");
       if (!mounted) return;
       setState(() {
+        if (_sengajaMati) return;
         String s = status.state.toString().toLowerCase();
 isConnected = s.contains("connected") && !s.contains("disconnected");
 isConnecting = s.contains("connecting");
