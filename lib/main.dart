@@ -202,7 +202,7 @@ Future<void> _pingAll() async {
   Widget build(BuildContext context) {
     final selectedName = (selected >= 0 && selected < names.length) ? names[selected] : '-';
     return Scaffold(
-      backgroundColor: Colors.red,
+      backgroundColor: Colors.black,
       appBar: AppBar(
           iconTheme: const IconThemeData(color: Colors.white, size: 28),
   actionsIconTheme: const IconThemeData(color: Colors.white, size: 28),
