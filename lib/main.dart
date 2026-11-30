@@ -260,8 +260,9 @@ Future<void> _pingAll() async {
             ),
           ),
           Expanded(
-            child: ListView.builder(
-              itemCount: names.length,
+            child: ColoredBox(
+  color: Colors.black,
+  child: ListView.builder(
               itemBuilder: (ctx, i) {
                 final isSel = i == selected;
                 return ListTile(
@@ -293,6 +294,7 @@ Future<void> _pingAll() async {
                 );
               },
             ),
+              ),
           ),
         ],
       ),
