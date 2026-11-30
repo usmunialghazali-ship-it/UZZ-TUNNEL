@@ -9,7 +9,7 @@ void main() {
   runApp(MaterialApp(
   debugShowCheckedModeBanner: false,
   theme: ThemeData(
-    scaffoldBackgroundColor: Colors.black,
+    scaffoldBackgroundColor: Colors.blue,
     brightness: Brightness.dark,
   ),
   home: HomePage(),
