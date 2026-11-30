@@ -1,5 +1,8 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_v2ray_client/flutter_v2ray.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() { runApp(UzzTunnelApp()); }
 
@@ -10,60 +13,113 @@ class UzzTunnelApp extends StatelessWidget {
   }
 }
 
-class Config {
-  String name, location, protocol, port, network, address, uuid, path, host, raw;
-  Config({required this.name, required this.location, required this.protocol, required this.port, required this.network, required this.address, required this.uuid, required this.path, required this.host, required this.raw});
-}
-
 class HomePage extends StatefulWidget {
   @override
   _HomePageState createState() => _HomePageState();
 }
 
 class _HomePageState extends State<HomePage> {
+  late V2ray v2ray;
   bool isConnected = false;
-  List<Config> configs = [
-    Config(name: "Alvaro", location: "Singapore", protocol: "VLESS", port: "443", network: "WS", address: "sg.example.com", uuid: "-", path: "/", host: "sg.example.com", raw: ""),
-  ];
+  bool isConnecting = false;
+  String statusText = "VPN Terputus";
+  List<String> links = [];
   int selected = 0;
+  String pingText = "0 ms";
+  String downText = "0 B/s";
+  String upText = "0 B/s";
   TextEditingController importCtrl = TextEditingController();
 
-  Config get current => configs[selected];
-
-  void toggleConnect() { setState(() { isConnected = !isConnected; }); }
-
-  // PARSE VLESS://
-  void parseAndAdd(String link) {
-    link = link.trim();
+  String get currentLink => links.isEmpty ? "" : links[selected];
+  String get currentName {
+    if (currentLink.isEmpty) return "Belum ada config";
     try {
-      if (!link.startsWith("vless://") && !link.startsWith("vmess://") && !link.startsWith("trojan://")) {
-        throw "Bukan link vless/vmess/trojan";
+      var p = V2ray.parseFromURL(currentLink);
+      return p.remark.isNotEmpty ? p.remark : "Config ${selected+1}";
+    } catch (_) {
+      // VMESS base64 manual
+      if (currentLink.startsWith("vmess://")) {
+        try {
+          var j = jsonDecode(utf8.decode(base64Decode(currentLink.replaceAll("vmess://", ""))));
+          return j['ps'] ?? "VMESS";
+        } catch (_) {}
       }
-      Uri uri = Uri.parse(link);
-      String name = Uri.decodeComponent(uri.fragment.isNotEmpty ? uri.fragment : "Config Baru");
-      String proto = link.startsWith("vless") ? "VLESS" : link.startsWith("vmess") ? "VMESS" : "TROJAN";
-      String port = uri.hasPort ? uri.port.toString() : "443";
-      String net = uri.queryParameters['type'] ?? uri.queryParameters['net'] ?? "WS";
-      String path = uri.queryParameters['path'] ?? "/";
-      String host = uri.queryParameters['host'] ?? uri.queryParameters['sni'] ?? uri.host;
+      return "Config ${selected+1}";
+    }
+  }
+  String get currentInfo {
+    if (currentLink.isEmpty) return "Import config dulu";
+    try {
+      var p = V2ray.parseFromURL(currentLink);
+      return "${p.remark} • ${p.getFullConfiguration().length} byte config";
+    } catch (_) { return currentLink.substring(0, currentLink.length > 40 ? 40 : currentLink.length); }
+  }
 
-      // Tebak lokasi dari nama / host
-      String loc = "Singapore";
-      String low = (name + host).toLowerCase();
-      if (low.contains("japan") || low.contains("jp") || low.contains("tokyo")) loc = "Japan";
-      else if (low.contains("us") || low.contains("amerika") || low.contains("usa")) loc = "USA";
-      else if (low.contains("id") || low.contains("indo") || low.contains("jakarta")) loc = "Indonesia";
-      else if (low.contains("sg") || low.contains("singapore")) loc = "Singapore";
-
+  @override
+  void initState() {
+    super.initState();
+    v2ray = V2ray(onStatusChanged: (status) {
+      // status.state : connected / disconnected / connecting
+      print("V2Ray status: ${status.state} up:${status.upload} down:${status.download} dur:${status.duration}");
+      if (!mounted) return;
       setState(() {
-        configs.add(Config(name: name, location: loc, protocol: proto, port: port, network: net.toUpperCase(), address: uri.host, uuid: uri.userInfo.split('@').first, path: path, host: host, raw: link));
-        selected = configs.length - 1;
-        isConnected = false;
+        isConnected = status.state.toString().toLowerCase().contains("connected");
+        isConnecting = status.state.toString().toLowerCase().contains("connecting");
+        if (isConnected) {
+          statusText = "VPN Terhubung";
+          downText = status.download ?? "0 B/s";
+          upText = status.upload ?? "0 B/s";
+        } else if (isConnecting) {
+          statusText = "Menghubungkan...";
+        } else {
+          statusText = "VPN Terputus";
+          downText = "0 B/s"; upText = "0 B/s";
+        }
       });
-      Navigator.pop(context);
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Config $name ditambahkan!")));
+    });
+    _init();
+  }
+
+  Future<void> _init() async {
+    await v2ray.initialize(
+      notificationIconResourceType: "mipmap",
+      notificationIconResourceName: "ic_launcher",
+    );
+    final prefs = await SharedPreferences.getInstance();
+    setState(() { links = prefs.getStringList("uzz_links") ?? []; });
+    // Kalau kosong, isi contoh biar gak kosong
+    if (links.isEmpty) {
+      links = ["vless://uuid@sg.example.com:443?encryption=none&security=tls&type=ws&host=sg.example.com&path=%2F#Alvaro"];
+      prefs.setStringList("uzz_links", links);
+    }
+  }
+
+  Future<void> _save() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList("uzz_links", links);
+  }
+
+  Future<void> toggleConnect() async {
+    if (isConnected) {
+      await v2ray.stopV2Ray();
+      setState(() { isConnected = false; statusText = "VPN Terputus"; });
+      return;
+    }
+    if (currentLink.isEmpty) { ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Import config dulu!"))); return; }
+    try {
+      setState(() { isConnecting = true; statusText = "Menghubungkan..."; });
+      V2RayURL parser = V2ray.parseFromURL(currentLink);
+      bool perm = await v2ray.requestPermission();
+      if (!perm) { setState(() { isConnecting = false; statusText = "Izin VPN ditolak"; }); return; }
+      await v2ray.startV2Ray(
+        remark: parser.remark,
+        config: parser.getFullConfiguration(),
+        proxyOnly: false,
+      );
+      // Kalau berhasil, Android akan munculin icon kunci VPN di atas
     } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Gagal import: $e")));
+      setState(() { isConnecting = false; statusText = "Gagal: $e"; });
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Gagal connect: $e")));
     }
   }
 
@@ -71,28 +127,42 @@ class _HomePageState extends State<HomePage> {
     showDialog(context: context, builder: (c) => AlertDialog(
       title: Text("Import Config"),
       content: Column(mainAxisSize: MainAxisSize.min, children: [
-        TextField(controller: importCtrl, maxLines: 4, decoration: InputDecoration(hintText: "Tempel link vless://... di sini", border: OutlineInputBorder())),
+        TextField(controller: importCtrl, maxLines: 5, decoration: InputDecoration(hintText: "Tempel vless:// / vmess:// / trojan://", border: OutlineInputBorder())),
         SizedBox(height: 10),
-        ElevatedButton.icon(onPressed: () async { var data = await Clipboard.getData('text/plain'); if (data?.text != null) importCtrl.text = data!.text!; }, icon: Icon(Icons.paste), label: Text("Tempel dari Clipboard")),
+        ElevatedButton.icon(onPressed: () async { var d = await Clipboard.getData('text/plain'); if (d?.text != null) importCtrl.text = d!.text!; }, icon: Icon(Icons.paste), label: Text("Tempel dari Clipboard")),
       ]),
       actions: [
         TextButton(onPressed: () => Navigator.pop(context), child: Text("Batal")),
-        ElevatedButton(onPressed: () => parseAndAdd(importCtrl.text), child: Text("Import")),
+        ElevatedButton(onPressed: () {
+          var t = importCtrl.text.trim();
+          if (t.isEmpty) return;
+          // Validasi pake parser, kalau gagal kasih tau
+          try { V2ray.parseFromURL(t); } catch (e) {
+            // VMESS kadang perlu decode, tapi tetep simpan
+            if (!t.startsWith("vmess://") && !t.startsWith("vless://") && !t.startsWith("trojan://")) {
+              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Link tidak valid"))); return;
+            }
+          }
+          setState(() { links.add(t); selected = links.length - 1; });
+          _save(); importCtrl.clear(); Navigator.pop(context);
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Config ditambahkan!")));
+        }, child: Text("Import")),
       ],
     ));
   }
 
   void showServers() {
     showModalBottomSheet(context: context, builder: (c) => Container(padding: EdgeInsets.all(16), child: Column(mainAxisSize: MainAxisSize.min, children: [
-      Text("Pilih Server", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+      Text("Pilih Server (${links.length})", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
       SizedBox(height: 10),
-      ...List.generate(configs.length, (i) => ListTile(
-        leading: Icon(Icons.public, color: Colors.blue),
-        title: Text(configs[i].name),
-        subtitle: Text("${configs[i].location} - ${configs[i].protocol} : ${configs[i].port}"),
-        trailing: i == selected ? Icon(Icons.check, color: Colors.green) : null,
-        onTap: () { setState(() { selected = i; isConnected = false; }); Navigator.pop(context); },
-      )),
+      ...List.generate(links.length, (i) {
+        String name = "Config ${i+1}";
+        try { name = V2ray.parseFromURL(links[i]).remark; } catch (_) {
+          if (links[i].startsWith("vmess://")) { try { var j = jsonDecode(utf8.decode(base64Decode(links[i].replaceAll("vmess://", "")))); name = j['ps'] ?? name; } catch (_) {} }
+        }
+        return ListTile(leading: Icon(Icons.public, color: Colors.blue), title: Text(name), subtitle: Text(links[i].substring(0, links[i].length > 30 ? 30 : links[i].length)), trailing: i == selected ? Icon(Icons.check, color: Colors.green) : null, onTap: () async { if (isConnected) await v2ray.stopV2Ray(); setState(() { selected = i; isConnected = false; statusText = "VPN Terputus"; }); Navigator.pop(context); });
+      }),
+      if (links.isEmpty) Text("Belum ada config, import dulu"),
     ])));
   }
 
@@ -102,31 +172,24 @@ class _HomePageState extends State<HomePage> {
       backgroundColor: Color(0xFF0A0E2A),
       appBar: AppBar(backgroundColor: Colors.transparent, elevation: 0, title: Row(children: [Icon(Icons.shield, color: Colors.blue), SizedBox(width: 8), Text("UZZ TUNNEL", style: TextStyle(fontWeight: FontWeight.bold))]), actions: [Icon(Icons.settings), SizedBox(width: 16)]),
       body: Padding(padding: EdgeInsets.all(16), child: Column(children: [
-        Container(padding: EdgeInsets.all(16), decoration: BoxDecoration(color: Colors.white.withOpacity(0.08), borderRadius: BorderRadius.circular(16)), child: Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [_stat("Ping", isConnected ? "24 ms" : "0 ms"), _stat("Download", isConnected ? "12.5 MB/s" : "0 B/s"), _stat("Upload", isConnected ? "8.2 MB/s" : "0 B/s")])),
+        Container(padding: EdgeInsets.all(16), decoration: BoxDecoration(color: Colors.white.withOpacity(0.08), borderRadius: BorderRadius.circular(16)), child: Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [_stat("Ping", pingText), _stat("Download", downText), _stat("Upload", upText)])),
         SizedBox(height: 30),
-        GestureDetector(onTap: toggleConnect, child: Container(width: 180, height: 180, decoration: BoxDecoration(shape: BoxShape.circle, gradient: LinearGradient(colors: isConnected ? [Colors.blue, Colors.purple] : [Colors.grey.shade700, Colors.grey.shade900]), boxShadow: [BoxShadow(color: Colors.blue.withOpacity(0.4), blurRadius: 30)]), child: Icon(Icons.power_settings_new, size: 80, color: Colors.white))),
+        GestureDetector(onTap: isConnecting ? null : toggleConnect, child: Container(width: 180, height: 180, decoration: BoxDecoration(shape: BoxShape.circle, gradient: LinearGradient(colors: isConnected ? [Colors.blue, Colors.purple] : [Colors.grey.shade700, Colors.grey.shade900]), boxShadow: [BoxShadow(color: Colors.blue.withOpacity(0.4), blurRadius: 30)]), child: isConnecting ? CircularProgressIndicator(color: Colors.white) : Icon(Icons.power_settings_new, size: 80, color: Colors.white))),
         SizedBox(height: 16),
-        Text(isConnected ? "VPN Terhubung" : "VPN Terputus", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: isConnected ? Colors.green : Colors.red)),
-        Text(isConnected ? "Terhubung ke ${current.location}" : "Ketuk tombol untuk menghubungkan", style: TextStyle(color: Colors.grey)),
+        Text(statusText, style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: isConnected ? Colors.green : isConnecting ? Colors.orange : Colors.red)),
+        Text(isConnected ? "Terhubung ke $currentName" : "Ketuk tombol untuk menghubungkan", style: TextStyle(color: Colors.grey)),
         SizedBox(height: 30),
         Container(padding: EdgeInsets.all(16), decoration: BoxDecoration(color: Colors.white.withOpacity(0.08), borderRadius: BorderRadius.circular(16)), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [Expanded(child: Text(current.name, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold))), Container(padding: EdgeInsets.symmetric(horizontal: 10, vertical: 4), decoration: BoxDecoration(color: Colors.blue, borderRadius: BorderRadius.circular(20)), child: Text("AKTIF", style: TextStyle(fontSize: 12)))]),
+          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [Expanded(child: Text(currentName, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold))), Container(padding: EdgeInsets.symmetric(horizontal: 10, vertical: 4), decoration: BoxDecoration(color: Colors.blue, borderRadius: BorderRadius.circular(20)), child: Text(isConnected ? "AKTIF" : "STANDBY", style: TextStyle(fontSize: 12)))]),
           SizedBox(height: 8),
-          Text("Lokasi: ${current.location}"),
-          Text("Protokol: ${current.protocol}  |  Port: ${current.port}  |  Network: ${current.network}"),
-          Text("Host: ${current.address}", style: TextStyle(color: Colors.grey, fontSize: 12)),
+          Text(currentInfo, style: TextStyle(fontSize: 12, color: Colors.grey)),
         ])),
         Spacer(),
-        Row(children: [
-          Expanded(child: ElevatedButton.icon(onPressed: showImport, icon: Icon(Icons.file_download), label: Text("Import"))),
-          SizedBox(width: 12),
-          Expanded(child: ElevatedButton.icon(onPressed: showServers, icon: Icon(Icons.list), label: Text("Server (${configs.length})"))),
-        ]),
+        Row(children: [Expanded(child: ElevatedButton.icon(onPressed: showImport, icon: Icon(Icons.file_download), label: Text("Import"))), SizedBox(width: 12), Expanded(child: ElevatedButton.icon(onPressed: showServers, icon: Icon(Icons.list), label: Text("Server (${links.length})")))]),
         SizedBox(height: 10),
         Text("Versi 1.0.0", style: TextStyle(color: Colors.grey)),
       ])),
     );
   }
-
-  Widget _stat(String label, String value) => Column(children: [Text(value, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)), Text(label, style: TextStyle(color: Colors.grey, fontSize: 12))]);
+  Widget _stat(String l, String v) => Column(children: [Text(v, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)), Text(l, style: TextStyle(color: Colors.grey, fontSize: 12))]);
 }
