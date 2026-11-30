@@ -214,7 +214,7 @@ Future<void> _pingAll() async {
     letterSpacing: 2,
   ),
 ),
-        backgroundColor: const Color(0xFF1F1F1F),
+        backgroundColor: const Color(0xFF1F1F),
         actions: [
                   IconButton(
           onPressed: _load,
@@ -231,7 +231,7 @@ Future<void> _pingAll() async {
           Container(
             margin: const EdgeInsets.all(12),
             padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(color: const Color(0xFF1E1E1E), borderRadius: BorderRadius.circular(16)),
+            decoration: BoxDecoration(color: const Color(0xFF000000), borderRadius: BorderRadius.circular(16)),
             child: Column(
               children: [
                 Row(
