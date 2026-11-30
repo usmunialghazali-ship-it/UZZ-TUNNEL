@@ -65,7 +65,7 @@ class _HomePageState extends State<HomePage> {
       setState(() {
         String s = status.state.toString().toLowerCase();
 isConnected = s.contains("connected") && !s.contains("disconnected");
-isConnecting = s.contains("connecting"):
+isConnecting = s.contains("connecting");
         if (isConnected) {
           statusText = "VPN Terhubung";
           downText = status.download.toString();
