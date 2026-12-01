@@ -64,7 +64,7 @@ class _HomePageState extends State<HomePage> {
       print("V2Ray status: ${status.state} up:${status.upload} down:${status.download} dur:${status.duration}");
       if (!mounted) return;
       setState(() {
-        if (_sengajaMati) return;
+        if (_sengajaMati && status.state.toString().toLowerCase().contains('connect')) return;
         String s = status.state.toString().toLowerCase();
 isConnected = s.contains("connected") && !s.contains("disconnected");
 isConnecting = s.contains("connecting");
@@ -109,7 +109,7 @@ upText = status.upload.toString();
     setState(() { isConnected = false; isConnecting = false; statusText = "VPN Terputus"; });
     await v2ray.stopV2Ray();
     // tunggu 1 detik, baru buka kunci
-    await Future.delayed(Duration(seconds: 1));
+    await Future.delayed(Duration(seconds: 3));
     _sengajaMati = false;
     return;
   }
