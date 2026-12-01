@@ -23,7 +23,3 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
-flutter_icons:
-  android: true
-  ios: true
-  image_path: "IMG-20261201-WA3425jpg"
