@@ -1,4 +1,6 @@
 import 'dart:convert';
+import 'dart:io';
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_v2ray_client/flutter_v2ray.dart';
@@ -30,7 +32,21 @@ class _HomePageState extends State<HomePage> {
   String downText = "0 B/s";
   String upText = "0 B/s";
   TextEditingController importCtrl = TextEditingController();
-
+Future<void> checkPing() async {
+  try {
+    final sw = Stopwatch()..start();
+    final s = await Socket.connect('1.1.1.1', 80, timeout: Duration(seconds: 2));
+    s.destroy();
+    sw.stop();
+    setState(() {
+      pingText = "${sw.elapsedMilliseconds} ms";
+    });
+  } catch (_) {
+    setState(() {
+      pingText = "0 ms";
+    });
+  }
+}
   String get currentLink => links.isEmpty ? "" : links[selected];
   String get currentName {
     if (currentLink.isEmpty) return "Belum ada config";
