@@ -207,14 +207,14 @@ upText = status.upload.toString();
       backgroundColor: Colors black,
       appBar: AppBar(backgroundColor: Colors.transparent, elevation: 0, title: Row(children: [Icon(Icons.shield, color: Color(0xFF4CAF50)), SizedBox(width: 8), Text("UZZ TUNNEL", style: TextStyle(fontWeight: FontWeight.bold))]), actions: [Icon(Icons.settings), SizedBox(width: 16)]),
       body: Padding(padding: EdgeInsets.all(16), child: Column(children: [
-        Container(padding: EdgeInsets.all(16), decoration: BoxDecoration(color: Colors.white.withOpacity(0.08), borderRadius: BorderRadius.circular(16)), child: Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [_stat("Ping", pingText), _stat("Download", downText), _stat("Upload", upText)])),
+        Container(padding: EdgeInsets.all(16), decoration: BoxDecoration(color: Colors.black, borderRadius: BorderRadius.circular(16)), child: Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [_stat("Ping", pingText), _stat("Download", downText), _stat("Upload", upText)])),
         SizedBox(height: 30),
         GestureDetector(onTap: isConnecting ? null : toggleConnect, child: Container(width: 180, height: 180, decoration: BoxDecoration(shape: BoxShape.circle, gradient: LinearGradient(colors: isConnected ? [Color(0xFF4CAF50),Color(0xFF4CAF50)] : [Colors.grey.shade700, Colors.grey.shade900]), boxShadow: [BoxShadow(color: Colors.blue.withOpacity(0.4), blurRadius: 30)]), child: isConnecting ? CircularProgressIndicator(color: Colors.white) : Icon(Icons.power_settings_new, size: 80, color: Colors.white))),
         SizedBox(height: 16),
         Text(statusText, style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: isConnected ? Colors.green : isConnecting ? Colors.orange : Colors.red)),
         Text(isConnected ? "Terhubung ke $currentName" : "Ketuk tombol untuk menghubungkan", style: TextStyle(color: Colors.grey)),
         SizedBox(height: 30),
-        Container(padding: EdgeInsets.all(16), decoration: BoxDecoration(color: Colors.white.withOpacity(0.08), borderRadius: BorderRadius.circular(16)), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Container(padding: EdgeInsets.all(16), decoration: BoxDecoration(color: Colors.black, borderRadius: BorderRadius.circular(16)), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [Expanded(child: Text(currentName, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold))), Container(padding: EdgeInsets.symmetric(horizontal: 10, vertical: 4), decoration: BoxDecoration(color: Color(0xFF4CAF50), borderRadius: BorderRadius.circular(20)), child: Text(isConnected ? "AKTIF" : "STANDBY", style: TextStyle(fontSize: 12)))]),
           SizedBox(height: 8),
           Text(currentInfo, style: TextStyle(fontSize: 12, color: Colors.grey)),
