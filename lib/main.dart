@@ -241,7 +241,7 @@ Padding(
       Expanded(
         child: ElevatedButton.icon(
           onPressed: () {
-            showServer();
+            showServers();
           },
           icon: Icon(Icons.storage, color: Colors.black),
           label: Text('Server (2)'),
@@ -254,7 +254,7 @@ Padding(
     ],
   ),
 ),
-),
+
 SizedBox(height: 10),
         Text("Versi 1.0.0", style: TextStyle(color: Colors.grey)),
       ])),
