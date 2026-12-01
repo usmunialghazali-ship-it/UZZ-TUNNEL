@@ -220,8 +220,28 @@ upText = status.upload.toString();
           Text(currentInfo, style: TextStyle(fontSize: 12, color: Colors.grey)),
         ])),
         Spacer(),
-        Row(children: [Expanded(child: ElevatedButton.icon(onPressed: showImport, icon: Icon(Icons.file_download), label: Text("Import"))), SizedBox(width: 12), Expanded(child: ElevatedButton.icon(onPressed: showServers, icon: Icon(Icons.list), label: Text("Server (${links.length})")))]),
-        SizedBox(height: 10),
+Padding(
+  padding: EdgeInsets.only(bottom: 70),
+  child: Row(children: [Expanded(child: ElevatedButton.icon(
+    onPressed: () {},
+    icon: Icon(Icons.download, color: Colors.white),
+    label: Text('Import'),
+    style: ElevatedButton.styleFrom(
+      backgroundColor: Color(0xFF1B7A3D), // IJO TUA
+      foregroundColor: Colors.white,
+    ),
+  )), Expanded(child: ElevatedButton.icon(
+    onPressed: () {},
+    icon: Icon(Icons.storage, color: Colors.white),
+    label: Text('Server (2)'),
+    style: ElevatedButton.styleFrom(
+      backgroundColor: Color(0xFF1B7A3D), // IJO TUA
+      foregroundColor: Colors.white,
+    ),
+  ))]),
+),
+SizedBox(height: 10),
+Text("Versi 1.0.0",
         Text("Versi 1.0.0", style: TextStyle(color: Colors.grey)),
       ])),
     );
