@@ -221,7 +221,7 @@ upText = status.upload.toString();
         ])),
         Spacer(),
 Padding(
-  padding: EdgeInsets.only(bottom: 70),
+  padding: EdgeInsets.only(bottom: 110),
   child: Row(children: [Expanded(child: ElevatedButton.icon(
     onPressed: () {},
     icon: Icon(Icons.download, color: Colors.white),
