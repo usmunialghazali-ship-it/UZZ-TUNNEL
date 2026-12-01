@@ -224,7 +224,7 @@ Padding(
   padding: EdgeInsets.only(bottom: 85),
   child: Row(children: [Expanded(child: ElevatedButton.icon(
     onPressed: () {
-  showServer();
+  showImport();
 },
     icon: Icon(Icons.download, color: Colors.white),
     label: Text('Import'),
@@ -233,7 +233,9 @@ Padding(
       foregroundColor: Colors.white,
     ),
   )), Expanded(child: ElevatedButton.icon(
-    onPressed: () {},
+    onPressed: () {
+  showServer();
+},
     icon: Icon(Icons.storage, color: Colors.white),
     label: Text('Server (2)'),
     style: ElevatedButton.styleFrom(
