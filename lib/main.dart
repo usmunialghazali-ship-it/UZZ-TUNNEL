@@ -222,27 +222,38 @@ upText = status.upload.toString();
         Spacer(),
 Padding(
   padding: EdgeInsets.only(bottom: 85),
-  child: Row(children: [Expanded(child: ElevatedButton.icon(
-    onPressed: () {
-  showImport();
-},
-    icon: Icon(Icons.download, color: Colors.black
-    label: Text('Import'),
-    style: ElevatedButton.styleFrom(
-      backgroundColor: Color(0xFF00E676),
-foregroundColor: Colors.black,
-    ),
-  )), Expanded(child: ElevatedButton.icon(
-    onPressed: () {
-  showServer();
-},
-    icon: Icon(Icons.storage, color: Colors.black
-    label: Text('Server (2)'),
-    style: ElevatedButton.styleFrom(
-      backgroundColor: Color(0xFF00E676),
-foregroundColor: Colors.black,
-    ),
-  ))]),
+  child: Row(
+    children: [
+      Expanded(
+        child: ElevatedButton.icon(
+          onPressed: () {
+            showImport();
+          },
+          icon: Icon(Icons.download, color: Colors.black),
+          label: Text('Import'),
+          style: ElevatedButton.styleFrom(
+            backgroundColor: Color(0xFF00E676),
+            foregroundColor: Colors.black,
+          ),
+        ),
+      ),
+      SizedBox(width: 10),
+      Expanded(
+        child: ElevatedButton.icon(
+          onPressed: () {
+            showServer();
+          },
+          icon: Icon(Icons.storage, color: Colors.black),
+          label: Text('Server (2)'),
+          style: ElevatedButton.styleFrom(
+            backgroundColor: Color(0xFF00E676),
+            foregroundColor: Colors.black,
+          ),
+        ),
+      ),
+    ],
+  ),
+),
 ),
 SizedBox(height: 10),
         Text("Versi 1.0.0", style: TextStyle(color: Colors.grey)),
