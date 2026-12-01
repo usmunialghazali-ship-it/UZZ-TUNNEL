@@ -204,7 +204,7 @@ upText = status.upload.toString();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors black,
+      backgroundColor: Colors.black,
       appBar: AppBar(backgroundColor: Colors.transparent, elevation: 0, title: Row(children: [Icon(Icons.shield, color: Color(0xFF4CAF50)), SizedBox(width: 8), Text("UZZ TUNNEL", style: TextStyle(fontWeight: FontWeight.bold))]), actions: [Icon(Icons.settings), SizedBox(width: 16)]),
       body: Padding(padding: EdgeInsets.all(16), child: Column(children: [
         Container(padding: EdgeInsets.all(16), decoration: BoxDecoration( color: Colors.black, borderRadius: BorderRadius.circular(16)), child: Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [_stat("Ping", pingText), _stat("Download", downText), _stat("Upload", upText)])),
