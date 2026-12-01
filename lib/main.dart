@@ -108,9 +108,6 @@ upText = status.upload.toString();
     _sengajaMati = true;
     setState(() { isConnected = false; isConnecting = false; statusText = "VPN Terputus"; });
     await v2ray.stopV2Ray();
-    // tunggu 1 detik, baru buka kunci
-    await Future.delayed(Duration(seconds: 3));
-    _sengajaMati = false;
     return;
   }
   if (currentLink.isEmpty) { ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Import config dulu!"))); return; }
