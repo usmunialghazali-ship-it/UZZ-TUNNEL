@@ -227,7 +227,7 @@ Padding(
     icon: Icon(Icons.download, color: Colors.white),
     label: Text('Import'),
     style: ElevatedButton.styleFrom(
-      backgroundColor: Color(0xFF1B7A3D), // IJO TUA
+      backgroundColor: Colors.black, // IJO TUA
       foregroundColor: Colors.white,
     ),
   )), Expanded(child: ElevatedButton.icon(
@@ -235,7 +235,7 @@ Padding(
     icon: Icon(Icons.storage, color: Colors.white),
     label: Text('Server (2)'),
     style: ElevatedButton.styleFrom(
-      backgroundColor: Color(0xFF1B7A3D), // IJO TUA
+      backgroundColor: Colors.black, // IJO TUA
       foregroundColor: Colors.white,
     ),
   ))]),
