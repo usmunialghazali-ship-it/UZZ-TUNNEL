@@ -215,7 +215,7 @@ upText = status.upload.toString();
         Text(isConnected ? "Terhubung ke $currentName" : "Ketuk tombol untuk menghubungkan", style: TextStyle(color: Colors.grey)),
         SizedBox(height: 8),
         Container(padding: EdgeInsets.all(16), decoration: BoxDecoration( color: Colors.black, borderRadius: BorderRadius.circular(16)), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [Expanded(child: Text(currentName, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold))), Container(padding: EdgeInsets.symmetric(horizontal: 10, vertical: 4), decoration: BoxDecoration(color: Color(0xFF4CAF50), borderRadius: BorderRadius.circular(20)), child: Text(isConnected ? "AKTIF" : "STANDBY", style: TextStyle(fontSize: 12, color: Colors.white, fontWeight: FontWeight.bold))),
+          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [Expanded(child: Text(currentName, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold))), Container(padding: EdgeInsets.symmetric(horizontal: 10, vertical: 4), decoration: BoxDecoration(color: Color(0xFF4CAF50), borderRadius: BorderRadius.circular(20)), child: Text(isConnected ? "AKTIF" : "STANDBY", style: TextStyle(fontSize: 12, color: Colors.white, fontWeight: FontWeight.bold)))],
           SizedBox(height: 8),
           Text(currentInfo, style: TextStyle(fontSize: 12, color: Colors.grey)),
         ])),
