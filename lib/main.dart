@@ -226,21 +226,21 @@ Padding(
     onPressed: () {
   showImport();
 },
-    icon: Icon(Icons.download, color: Colors.white),
+    icon: Icon(Icons.download, color: Colors.black
     label: Text('Import'),
     style: ElevatedButton.styleFrom(
-      backgroundColor: Colors.black, // IJO TUA
-      foregroundColor: Colors.white,
+      backgroundColor: Color(0xFF00E676),
+foregroundColor: Colors.black,
     ),
   )), Expanded(child: ElevatedButton.icon(
     onPressed: () {
   showServer();
 },
-    icon: Icon(Icons.storage, color: Colors.white),
+    icon: Icon(Icons.storage, color: Colors.black
     label: Text('Server (2)'),
     style: ElevatedButton.styleFrom(
-      backgroundColor: Colors.black, // IJO TUA
-      foregroundColor: Colors.white,
+      backgroundColor: Color(0xFF00E676),
+foregroundColor: Colors.black,
     ),
   ))]),
 ),
