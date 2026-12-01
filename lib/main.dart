@@ -75,6 +75,9 @@ Future<void> checkPing() async {
   @override
   void initState() {
     super.initState();
+    Timer.periodic(Duration(seconds: 3), (_) {
+  if (isConnected) checkPing();
+});
     v2ray = V2ray(onStatusChanged: (status) {
       // status.state : connected / disconnected / connecting
       print("V2Ray status: ${status.state} up:${status.upload} down:${status.download} dur:${status.duration}");
