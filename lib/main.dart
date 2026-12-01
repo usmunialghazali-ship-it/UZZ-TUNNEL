@@ -223,8 +223,12 @@ upText = status.upload.toString();
 Padding(
   padding: EdgeInsets.only(bottom: 85),
   child: Row(
+  mainAxisAlignment: MainAxisAlignment.center,
     children: [
-      Expanded(
+      SizedBox(
+  width: 140,
+  height: 48,
+  child:
         child: ElevatedButton.icon(
           onPressed: () {
             showImport();
@@ -238,7 +242,10 @@ Padding(
         ),
       ),
       SizedBox(width: 10),
-      Expanded(
+      SizedBox(
+  width: 140,
+  height: 48,
+  child:
         child: ElevatedButton.icon(
           onPressed: () {
             showServers();
