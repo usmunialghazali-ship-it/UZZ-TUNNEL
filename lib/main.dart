@@ -165,7 +165,18 @@ upText = status.upload.toString();
         try { name = V2ray.parseFromURL(links[i]).remark; } catch (_) {
           if (links[i].startsWith("vmess://")) { try { var j = jsonDecode(utf8.decode(base64Decode(links[i].replaceAll("vmess://", "")))); name = j['ps'] ?? name; } catch (_) {} }
         }
-        return ListTile(leading: Icon(Icons.public, color: Colors.blue), title: Text(name), subtitle: Text(links[i].substring(0, links[i].length > 30 ? 30 : links[i].length)), trailing: i == selected ? Icon(Icons.check, color: Colors.green) : null, onTap: () async { if (isConnected) await v2ray.stopV2Ray(); setState(() { selected = i; isConnected = false; statusText = "VPN Terputus"; }); Navigator.pop(context); });
+        return ListTile(leading: Icon(Icons.public, color: Colors.blue), title: Text(name), subtitle: Text(links[i].substring(0, links[i].length > 30 ? 30 : links[i].length)),trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+  if (selected == i) Icon(Icons.check, color: Colors.green),
+  IconButton(icon: Icon(Icons.delete, color: Colors.red), onPressed: () async {
+    links.removeAt(i);
+    if (selected >= links.length) selected = links.isEmpty ? -1 : 0;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList('servers', links);
+    setState(() {});
+    Navigator.pop(c);
+    showServers();
+  }),
+]), onTap: () async { if (isConnected) await v2ray.stopV2Ray(); setState(() { selected = i; isConnected = false; statusText = "VPN Terputus"; }); Navigator.pop(context); });
       }),
       if (links.isEmpty) Text("Belum ada config, import dulu"),
     ])));
