@@ -215,7 +215,6 @@ upText = status.upload.toString();
         Text(isConnected ? "Terhubung ke $currentName" : "Ketuk tombol untuk menghubungkan", style: TextStyle(color: Colors.grey)),
         SizedBox(height: 8),
         Text(currentName, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white)),
-])),
         Spacer(),
 Padding(
   padding: EdgeInsets.only(bottom: 85),
