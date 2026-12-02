@@ -225,7 +225,7 @@ upText = status.upload.toString();
         SizedBox(height: 4),
 Text("Powered by Usmuni Alghazali", style: TextStyle(color: Colors.grey, fontSize: 12)),
 GestureDetector(onTap: () async {
-  final uri = Uri.parse("https://wa.me/628596478601");
+  final uri = Uri.parse("https://wa.me/6285964078601");
   await launchUrl(uri, mode: LaunchMode.externalApplication);
 },
   child: Row(
@@ -233,7 +233,7 @@ GestureDetector(onTap: () async {
   children: [
     Image.network("https://cdn-icons-png.flaticon.com/512/733/733585.png", width: 20, height: 20),
     SizedBox(width: 4),
-    Text ("08596478601", style: TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.bold)),
+    Text ("085964078601", style: TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.bold)),
   ],
 ),
   ),
