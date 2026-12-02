@@ -254,7 +254,7 @@ Padding(
           label: Text('Import'),
           style: ElevatedButton.styleFrom(
             backgroundColor: Colors.black,
-            foregroundColor: Color(0xFF2E72)
+            foregroundColor: Color(0xFF2E7D32),
           ),
         ),
       ),
