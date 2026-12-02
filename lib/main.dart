@@ -215,7 +215,7 @@ upText = status.upload.toString();
         Text(isConnected ? "Terhubung ke $currentName" : "Ketuk tombol untuk menghubungkan", style: TextStyle(color: Colors.grey)),
         SizedBox(height: 8),
         Text(currentName, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white)),
-),
+])),
         Spacer(),
 Padding(
   padding: EdgeInsets.only(bottom: 85),
@@ -259,7 +259,7 @@ Padding(
 
 SizedBox(height: 10),
         Text("Versi 1.0.0", style: TextStyle(color: Colors.grey)),
-        ]);
+        ])));
         }
                     }
   Widget _stat(String l, String v) => Column(children: [Text(v, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)), Text(l, style: TextStyle(color: Colors.grey, fontSize: 12))]);
