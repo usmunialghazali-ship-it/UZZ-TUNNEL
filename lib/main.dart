@@ -202,6 +202,12 @@ upText = status.upload.toString();
   }
 
   @override
+    String _formatSpeed(dynamic v) {
+    double b = double.tryParse(v.toString()) ?? 0;
+    if (b < 1024) return "${b.toStringAsFixed(0)} B/s";
+    if (b < 1024 * 1024) return "${(b / 1024).toStringAsFixed(1)} KB/s";
+    return "${(b / 1024 / 1024).toStringAsFixed(2)} MB/s";
+    }
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.black,
@@ -209,7 +215,7 @@ upText = status.upload.toString();
       body: Padding(padding: EdgeInsets.all(16), child: Column(children: [
         Container(padding: EdgeInsets.all(10), decoration: BoxDecoration( color: Colors.black, borderRadius: BorderRadius.circular(16)), child: Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [_stat("Ping", pingText), _stat("Download", downText), _stat("Upload", upText)])),
         SizedBox(height: 8),
-        GestureDetector(onTap: isConnecting ? null : toggleConnect, child: Container(width: 140, height: 140, decoration: BoxDecoration(shape: BoxShape.circle, gradient: LinearGradient(colors: isConnected ? [Color(0xFF000000),Color(0xFF00000)] : [Colors.grey.shade700, Colors.grey.shade900]), boxShadow: [BoxShadow(color: Colors.blue.withOpacity(0.4), blurRadius: 30)]), child: isConnecting ? CircularProgressIndicator(color: Colors.white) : Icon(Icons.power_settings_new, size: 60, color: Colors.white))),
+        GestureDetector(onTap: isConnecting ? null : toggleConnect, child: Container(width: 140, height: 140, decoration: BoxDecoration(shape: BoxShape.circle, gradient: LinearGradient(colors: isConnected ? [Color(0xFF00E676),Color(0xFF00C853)] : [Colors.grey.shade700, Colors.grey.shade900]), boxShadow: [BoxShadow(color: Colors.blue.withOpacity(0.4), blurRadius: 30)]), child: isConnecting ? CircularProgressIndicator(color: Colors.white) : Icon(Icons.power_settings_new, size: 60, color: Colors.white))),
         SizedBox(height: 6),
         Text(statusText, style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: isConnected ? Colors.green : isConnecting ? Colors.orange : Colors.red)),
         Text(isConnected ? "Terhubung ke $currentName" : "Ketuk tombol untuk menghubungkan", style: TextStyle(color: Colors.grey)),
