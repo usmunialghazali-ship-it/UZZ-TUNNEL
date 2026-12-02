@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_v2ray_client/flutter_v2ray.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 void main() { runApp(UzzTunnelApp()); }
 
@@ -224,14 +225,20 @@ upText = status.upload.toString();
         SizedBox(height: 4),
 Text("Powered by Usmuni Alghazali", style: TextStyle(color: Colors.grey, fontSize: 12)),
 SizedBox(height: 4),
-Row(
+GestureDetector(
+  onTap: () async {
+    final uri = Uri.parse("https://wa.me/628596478601");
+    if (await canLaunchUrl(uri)) { await launchUrl(uri, mode: LaunchMode.externalApplication); }
+  },
+  child: Row(
   mainAxisAlignment: MainAxisAlignment.center,
   children: [
-    Image.network("https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/WhatsApp.svg/512px-WhatsApp.svg.png", width: 14, height: 14),
+    Image.network("https://cdn-icons-png.flaticon.com/512/733/733585.png", width: 20, height: 20),
     SizedBox(width: 4),
     Text ("08596478601", style: TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.bold)),
   ],
 ),
+  ),
         Spacer(),
 Padding(
   padding: EdgeInsets.only(bottom: 85),
