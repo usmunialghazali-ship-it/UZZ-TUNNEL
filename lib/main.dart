@@ -227,8 +227,9 @@ SizedBox(height: 4),
 Row(
   mainAxisAlignment: MainAxisAlignment.center,
   children: [
-    Text("🟢 ", style: TextStyle(fontSize: 12)),
-    Text("08596478601", style: TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.bold)),
+    Image.network("https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/WhatsApp.svg/512px-WhatsApp.svg.png", width: 14, height: 14),
+    SizedBox(width: 4),
+    Text ("08596478601", style: TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.bold)),
   ],
 ),
         Spacer(),
