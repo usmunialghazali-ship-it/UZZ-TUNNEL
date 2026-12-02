@@ -250,7 +250,7 @@ Padding(
           onPressed: () {
             showImport();
           },
-          icon: Icon(Icons.download, color: Color(0xFF2E7D32),
+          icon: Icon(Icons.download, color: Color(0xFF2E7D32)),
           label: Text('Import'),
           style: ElevatedButton.styleFrom(
             backgroundColor: Colors.black,
@@ -266,7 +266,7 @@ Padding(
           onPressed: () {
             showServers();
           },
-          icon: Icon(Icons.storage, color:Color(0xFF2E7D32),
+          icon: Icon(Icons.storage, color:Color(0xFF2E7D32)),
           label: Text('Server (2)'),
           style: ElevatedButton.styleFrom(
             backgroundColor: Colors.black,
