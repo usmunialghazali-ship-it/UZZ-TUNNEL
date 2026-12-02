@@ -221,6 +221,16 @@ upText = status.upload.toString();
         Text(isConnected ? "Terhubung ke $currentName" : "Ketuk tombol untuk menghubungkan", style: TextStyle(color: Colors.grey)),
         SizedBox(height: 8),
         Text(currentName, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white)),
+        SizedBox(height: 4),
+Text("Powered by Usmuni Alghazali", style: TextStyle(color: Colors.grey, fontSize: 12)),
+SizedBox(height: 4),
+Row(
+  mainAxisAlignment: MainAxisAlignment.center,
+  children: [
+    Text("🟢 ", style: TextStyle(fontSize: 12)),
+    Text("08596478601", style: TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.bold)),
+  ],
+),
         Spacer(),
 Padding(
   padding: EdgeInsets.only(bottom: 85),
