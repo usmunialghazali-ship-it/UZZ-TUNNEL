@@ -237,43 +237,42 @@ GestureDetector(onTap: () async {
   ],
 ),
   ),
-        Spacer(),
-Padding(
-  padding: EdgeInsets.only(bottom: 85),
-  child: Row(
+        Row(
   mainAxisAlignment: MainAxisAlignment.center,
-    children: [
-      SizedBox(
-  width: 140,
-  height: 48,
-        child: ElevatedButton.icon(
-          onPressed: () {
-            showImport();
-          },
-          icon: Icon(Icons.download, color: Color(0xFF2E7D32)),
-          label: Text('Import'),
-          style: ElevatedButton.styleFrom(
-            backgroundColor: Colors.black,
-            foregroundColor: Colors.white,
-          ),
+  children: [
+    SizedBox(
+      width: 140,
+      height: 48,
+      child: ElevatedButton.icon(
+        onPressed: () {
+          importConfig();
+        },
+        icon: Icon(Icons.download, color: Colors.white),
+        label: Text('Import'),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: Colors.green,
+          foregroundColor: Colors.white,
         ),
       ),
-      SizedBox(width: 10),
-      SizedBox(
-  width: 140,
-  height: 48,
-        child: ElevatedButton.icon(
-          onPressed: () {
-            showServers();
-          },
-          icon: Icon(Icons.storage, color:Colors.white,
-          label: Text('Server (2)'),
-          style: ElevatedButton.styleFrom(
-            backgroundColor: Colors.black,
-            foregroundColor: Colors.white,
-          ),
+    ),
+    SizedBox(width: 10),
+    SizedBox(
+      width: 140,
+      height: 48,
+      child: ElevatedButton.icon(
+        onPressed: () {
+          showServers();
+        },
+        icon: Icon(Icons.storage, color: Colors.white),
+        label: Text('Server (2)'),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: Colors.orange,
+          foregroundColor: Colors.white,
         ),
       ),
+    ),
+  ],
+),
     ],
   ),
 ),
