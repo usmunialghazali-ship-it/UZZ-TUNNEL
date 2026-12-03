@@ -237,6 +237,7 @@ GestureDetector(onTap: () async {
   ],
 ),
   ),
+  const SizedBox(height: 250),      
         Row(
   mainAxisAlignment: MainAxisAlignment.center,
   children: [
