@@ -287,9 +287,4 @@ SizedBox(height: 10),
     );
   }
 
-  void showServers() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Daftar Server belum aktif')),
-    );
-  }
-}
+  
