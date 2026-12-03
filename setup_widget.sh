@@ -12,7 +12,7 @@ cat > $RES/layout/widget_layout.xml <<'XML'
     android:orientation="horizontal"
     android:gravity="center_vertical"
     android:padding="12dp"
-    android:background="#1A1A2E">
+    android:background="#00000000">
     <ImageView
         android:layout_width="32dp"
         android:layout_height="32dp"
