@@ -246,7 +246,7 @@ GestureDetector(onTap: () async {
       height: 48,
       child: ElevatedButton.icon(
         onPressed: () {
-          importConfig();
+           showImport();
         },
         icon: Icon(Icons.download, color: Colors.white),
         label: Text('Import'),
