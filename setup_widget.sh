@@ -29,13 +29,6 @@ cat > $RES/layout/widget_layout.xml <<'XML'
             android:textColor="#FFFFFF"
             android:textStyle="bold"
             android:textSize="13sp" />
-        <TextView
-            android:id="@+id/widget_status"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Terputus"
-            android:textColor="#FF3B30"
-            android:textSize="11sp" />
     </LinearLayout>
 </LinearLayout>
 XML
