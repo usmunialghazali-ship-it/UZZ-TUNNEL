@@ -110,11 +110,6 @@ upText = status.upload.toString();
     );
     final prefs = await SharedPreferences.getInstance();
     setState(() { links = prefs.getStringList("uzz_links") ?? []; });
-    // Kalau kosong, isi contoh biar gak kosong
-    if (links.isEmpty) {
-      links = ["vless://uuid@sg.example.com:443?encryption=none&security=tls&type=ws&host=sg.example.com&path=%2F#Alvaro"];
-      prefs.setStringList("uzz_links", links);
-    }
   }
 
   Future<void> _save() async {
