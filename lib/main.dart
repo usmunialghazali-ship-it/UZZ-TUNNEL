@@ -173,7 +173,7 @@ upText = status.upload.toString();
 
   void showServers() {
     showModalBottomSheet(context: context, builder: (c) => Container(padding: EdgeInsets.all(16), child: Column(mainAxisSize: MainAxisSize.min, children: [
-      Text("Pilih Server (${links.length})", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+      Text("Pilih Server ", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
       SizedBox(height: 10),
       ...List.generate(links.length, (i) {
         String name = "Config ${i+1}";
@@ -260,7 +260,7 @@ GestureDetector(onTap: () async {
           showServers();
         },
         icon: Icon(Icons.storage, color: Colors.white),
-        label: Text('Server (2)'),
+        label: Text('Server'),
         style: ElevatedButton.styleFrom(
           backgroundColor: Colors.orange,
           foregroundColor: Colors.white,
