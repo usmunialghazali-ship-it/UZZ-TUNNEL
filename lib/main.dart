@@ -218,11 +218,10 @@ upText = status.upload.toString();
         SizedBox(height: 8),
         Text(currentName, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white)),
         SizedBox(height: 4),
-Text("Powered by Usmuni Alghazali", style: TextStyle(color: Colors.grey, fontSize: 12)),
 
 },
   
-  const SizedBox(height: 250),      
+   SizedBox(height: 250),      
         Row(
   mainAxisAlignment: MainAxisAlignment.center,
   children: [
