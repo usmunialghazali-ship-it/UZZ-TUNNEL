@@ -220,7 +220,7 @@ upText = status.upload.toString();
         SizedBox(height: 4),
 
 
-  const SizedBox(height: 250),      
+  Spacer(),      
         Row(
   mainAxisAlignment: MainAxisAlignment.center,
   children: [
