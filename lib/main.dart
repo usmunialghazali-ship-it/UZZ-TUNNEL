@@ -218,10 +218,21 @@ upText = status.upload.toString();
         SizedBox(height: 8),
         Text(currentName, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white)),
         SizedBox(height: 4),
-
+Text("Powered by Usmuni Alghazali", style: TextStyle(color: Colors.grey, fontSize: 12)),
+GestureDetector(onTap: () async {
+  final uri = Uri.parse("https://wa.me/6285964078601");
+  await launchUrl(uri, mode: LaunchMode.externalApplication);
 },
-  
-   SizedBox(height: 250),      
+  child: Row(
+  mainAxisAlignment: MainAxisAlignment.center,
+  children: [
+    Image.network("https://cdn-icons-png.flaticon.com/512/733/733585.png", width: 20, height: 20),
+    SizedBox(width: 4),
+    Text ("085964078601", style: TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.bold)),
+  ],
+),
+  ),
+  const SizedBox(height: 250),      
         Row(
   mainAxisAlignment: MainAxisAlignment.center,
   children: [
@@ -261,11 +272,6 @@ upText = status.upload.toString();
 
 SizedBox(height: 10),
         Text("Versi 1.0.0", style: TextStyle(color: Colors.grey)),
-        SizedBox(height: 6),
-Center(
-  child: Text(
-    "Powered by Usmuni Alghazali",
-    style: TextStyle
         ],
         ),
       ));
