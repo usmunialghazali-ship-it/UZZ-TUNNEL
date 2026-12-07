@@ -262,7 +262,7 @@ SizedBox(height: 10),
         
         Text("Versi 1.0.0", style: TextStyle(color: Colors.grey)),
         Text("Powered by Usmuni Alghazali", style: TextStyle(color: Colors.white70, fontSize: 13)),
-        const SizedBox(height: 24),
+        const SizedBox(height: 70),
         ],
         ),
       ));
