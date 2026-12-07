@@ -221,15 +221,7 @@ upText = status.upload.toString();
 Text("Powered by Usmuni Alghazali", style: TextStyle(color: Colors.grey, fontSize: 12)),
 
 },
-  child: Row(
-  mainAxisAlignment: MainAxisAlignment.center,
-  children: [
-    Image.network("https://cdn-icons-png.flaticon.com/512/733/733585.png", width: 20, height: 20),
-    SizedBox(width: 4),
-    Text ("085964078601", style: TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.bold)),
-  ],
-),
-  ),
+  
   const SizedBox(height: 250),      
         Row(
   mainAxisAlignment: MainAxisAlignment.center,
