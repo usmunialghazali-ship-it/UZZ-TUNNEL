@@ -250,5 +250,3 @@ Widget build(BuildContext context) {
       const SnackBar(content: Text('Fitur Import belum aktif')),
     );
   }
-
-}
