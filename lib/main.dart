@@ -204,39 +204,97 @@ upText = status.upload.toString();
     if (b < 1024 * 1024) return "${(b / 1024).toStringAsFixed(1)} KB/s";
     return "${(b / 1024 / 1024).toStringAsFixed(2)} MB/s";
     }
-  @override
+@override
 Widget build(BuildContext context) {
   return Scaffold(
     backgroundColor: Colors.black,
-    appBar: AppBar(backgroundColor: Colors.black, title: const Text('UZZ TUNNEL')),
-    bottomNavigationBar: SafeArea(
+    body: SafeArea(
       child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Row(
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Expanded(child: ElevatedButton.icon(onPressed: () => showImport(), icon: const Icon(Icons.download), label: const Text('Import'), style: ElevatedButton.styleFrom(backgroundColor: Colors.green))),
-            const SizedBox(width: 10),
-            Expanded(child: ElevatedButton.icon(onPressed: () => showServers(), icon: const Icon(Icons.storage), label: const Text('Server'), style: ElevatedButton.styleFrom(backgroundColor: Colors.orange))),
+            const SizedBox(height: 10),
+            const Text(
+              "UZZ TUNNEL",
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 26,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+            const Spacer(),
+            Center(
+              child: GestureDetector(
+                onTap: null,
+                child: Text(
+                  isConnected
+                      ? "Terhubung"
+                      : isConnecting
+                          ? "Menghubungkan..."
+                          : "Ketuk untuk terhubung",
+                  style: const TextStyle(color: Colors.white, fontSize: 16),
+                ),
+              ),
+            ),
+            const Spacer(),
+            const Center(
+              child: Text(
+                "Powered by Usmuni Alghazali",
+                style: TextStyle(color: Colors.white70, fontSize: 15),
+              ),
+            ),
+            const SizedBox(height: 14),
+            const Center(
+              child: Text(
+                "Versi 1.0.0",
+                style: TextStyle(color: Colors.white70, fontSize: 15),
+              ),
+            ),
+            const SizedBox(height: 20),
           ],
         ),
       ),
     ),
-    body: SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(12),
-        child: Column(
+    bottomNavigationBar: SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 6, 16, 10),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            GestureDetector(
-              onTap: null,
-              child: SizedBox(
-                height: MediaQuery.of(context).size.height < 650 ? 170 : 250,
-                child: Center(child: Text(isConnected ? 'Terhubung ke server' : (isConnecting ? 'Menghubungkan...' : 'Ketuk untuk terhubung'))),
+            SizedBox(
+              height: 38,
+              child: ElevatedButton.icon(
+                onPressed: () => showImport(context),
+                icon: const Icon(Icons.download, size: 16),
+                label: const Text("Import", style: TextStyle(fontSize: 13)),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFF4CAF50),
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(horizontal: 18),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                ),
               ),
             ),
-            const SizedBox(height: 10),
-            const Text('Powered by Usmuni Alghazali', style: TextStyle(color: Colors.grey)),
-            const SizedBox(height: 20),
-            const Text('Versi 1.0.0', style: TextStyle(color: Colors.grey)),
+            const SizedBox(width: 10),
+            SizedBox(
+              height: 38,
+              child: ElevatedButton.icon(
+                onPressed: () => showServers(context),
+                icon: const Icon(Icons.list, size: 16),
+                label: const Text("Server", style: TextStyle(fontSize: 13)),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.orange,
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(horizontal: 18),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                ),
+              ),
+            ),
           ],
         ),
       ),
