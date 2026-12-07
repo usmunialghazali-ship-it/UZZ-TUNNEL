@@ -261,15 +261,13 @@ upText = status.upload.toString();
 
 SizedBox(height: 10),
         Text("Versi 1.0.0", style: TextStyle(color: Colors.grey)),
-        ],
-        ),
-                    const SizedBox(height: 6),
-const Center(
+        SizedBox(height: 6),
+Center(
   child: Text(
     "Powered by Usmuni Alghazali",
-    style: TextStyle(color: Colors.white70, fontSize: 13),
-  ),
-),
+    style: TextStyle
+        ],
+        ),
       ));
                     }
   Widget _stat(String l, String v) => Column(children: [Text(v, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)), Text(l, style: TextStyle(color: Colors.grey, fontSize: 12))]);
