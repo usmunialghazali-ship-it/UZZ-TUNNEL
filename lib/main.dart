@@ -227,7 +227,7 @@ Widget build(BuildContext context) {
         child: Column(
           children: [
             GestureDetector(
-              onTap: isConnecting ? null : (isConnected ? disconnect : connect),
+              onTap: null,
               child: SizedBox(
                 height: MediaQuery.of(context).size.height < 650 ? 170 : 250,
                 child: Center(child: Text(isConnected ? 'Terhubung ke server' : (isConnecting ? 'Menghubungkan...' : 'Ketuk untuk terhubung'))),
@@ -245,7 +245,7 @@ Widget build(BuildContext context) {
 }
                     }
   Widget _stat(String l, String v) => Column(children: [Text(v, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)), Text(l, style: TextStyle(color: Colors.grey, fontSize: 12))]);
-    void importConfig() {
+    void importConfig(BuildContext context) {
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('Fitur Import belum aktif')),
     );
