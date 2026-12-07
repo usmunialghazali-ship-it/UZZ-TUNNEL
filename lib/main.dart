@@ -204,77 +204,45 @@ upText = status.upload.toString();
     if (b < 1024 * 1024) return "${(b / 1024).toStringAsFixed(1)} KB/s";
     return "${(b / 1024 / 1024).toStringAsFixed(2)} MB/s";
     }
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.black,
-      appBar: AppBar(backgroundColor: Colors.transparent, elevation: 0, title: Row(children: [Icon(Icons.shield, color: Color(0xFF4CAF50)), SizedBox(width: 8), Text("UZZ TUNNEL", style: TextStyle(fontWeight: FontWeight.bold))]), actions: [Icon(Icons.settings), SizedBox(width: 16)]),
-      body: Padding(padding: EdgeInsets.all(16), child: Column(children: [
-        Container(padding: EdgeInsets.all(10), decoration: BoxDecoration( color: Colors.black, borderRadius: BorderRadius.circular(16)), child: Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [_stat("Ping", pingText), _stat("Download", downText), _stat("Upload", upText)])),
-        SizedBox(height: 8),
-        GestureDetector(onTap: isConnecting ? null : toggleConnect, child: Container(width: 110, height: 110, decoration: BoxDecoration(shape: BoxShape.circle, gradient: LinearGradient(colors: isConnected ? [Color(0xFF0E7D32),Color(0xFF0E7D32)] : [Colors.grey.shade700, Colors.grey.shade900]), boxShadow: [BoxShadow(color: Colors.blue.withOpacity(0.4), blurRadius: 30)]), child: isConnecting ? CircularProgressIndicator(color: Colors.white) : Icon(Icons.power_settings_new, size: 60, color: Colors.white))),
-        SizedBox(height: 6),
-        Text(statusText, style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: isConnected ? Colors.green : isConnecting ? Colors.orange : Colors.red)),
-        Text(isConnected ? "Terhubung ke $currentName" : "Ketuk tombol untuk menghubungkan", style: TextStyle(color: Colors.grey)),
-        SizedBox(height: 8),
-        Text(currentName, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white)),
-        SizedBox(height: 4),
-Text("Powered by Usmuni Alghazali", style: TextStyle(color: Colors.grey, fontSize: 12)),
-GestureDetector(onTap: () async {
-  final uri = Uri.parse("https://wa.me/6285964078601");
-  await launchUrl(uri, mode: LaunchMode.externalApplication);
-},
-  child: Row(
-  mainAxisAlignment: MainAxisAlignment.center,
-  children: [
-    Image.network("https://cdn-icons-png.flaticon.com/512/733/733585.png", width: 20, height: 20),
-    SizedBox(width: 4),
-    Text ("085964078601", style: TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.bold)),
-  ],
-),
-  ),
-  const SizedBox(height: 250),      
-        Row(
-  mainAxisAlignment: MainAxisAlignment.center,
-  children: [
-    SizedBox(
-      width: 140,
-      height: 48,
-      child: ElevatedButton.icon(
-        onPressed: () {
-           showImport();
-        },
-        icon: Icon(Icons.download, color: Colors.white),
-        label: Text('Import'),
-        style: ElevatedButton.styleFrom(
-          backgroundColor: Colors.green,
-          foregroundColor: Colors.white,
+  @override
+Widget build(BuildContext context) {
+  return Scaffold(
+    backgroundColor: Colors.black,
+    appBar: AppBar(backgroundColor: Colors.black, title: const Text('UZZ TUNNEL')),
+    bottomNavigationBar: SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Row(
+          children: [
+            Expanded(child: ElevatedButton.icon(onPressed: () => showImport(), icon: const Icon(Icons.download), label: const Text('Import'), style: ElevatedButton.styleFrom(backgroundColor: Colors.green))),
+            const SizedBox(width: 10),
+            Expanded(child: ElevatedButton.icon(onPressed: () => showServers(), icon: const Icon(Icons.storage), label: const Text('Server'), style: ElevatedButton.styleFrom(backgroundColor: Colors.orange))),
+          ],
         ),
       ),
     ),
-    SizedBox(width: 10),
-    SizedBox(
-      width: 140,
-      height: 48,
-      child: ElevatedButton.icon(
-        onPressed: () {
-          showServers();
-        },
-        icon: Icon(Icons.storage, color: Colors.white),
-        label: Text('Server'),
-        style: ElevatedButton.styleFrom(
-          backgroundColor: Colors.orange,
-          foregroundColor: Colors.white,
+    body: SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          children: [
+            GestureDetector(
+              onTap: isConnecting ? null : (isConnected ? disconnect : connect),
+              child: SizedBox(
+                height: MediaQuery.of(context).size.height < 650 ? 170 : 250,
+                child: Center(child: Text(isConnected ? 'Terhubung ke server' : (isConnecting ? 'Menghubungkan...' : 'Ketuk untuk terhubung'))),
+              ),
+            ),
+            const SizedBox(height: 10),
+            const Text('Powered by Usmuni Alghazali', style: TextStyle(color: Colors.grey)),
+            const SizedBox(height: 20),
+            const Text('Versi 1.0.0', style: TextStyle(color: Colors.grey)),
+          ],
         ),
       ),
     ),
-  ],
-),
-
-SizedBox(height: 10),
-        Text("Versi 1.0.0", style: TextStyle(color: Colors.grey)),
-        ],
-        ),
-      ));
+  );
+}
                     }
   Widget _stat(String l, String v) => Column(children: [Text(v, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)), Text(l, style: TextStyle(color: Colors.grey, fontSize: 12))]);
     void importConfig() {
