@@ -219,9 +219,7 @@ upText = status.upload.toString();
         Text(currentName, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white)),
         SizedBox(height: 4),
 Text("Powered by Usmuni Alghazali", style: TextStyle(color: Colors.grey, fontSize: 12)),
-GestureDetector(onTap: () async {
-  final uri = Uri.parse("https://wa.me/6285964078601");
-  await launchUrl(uri, mode: LaunchMode.externalApplication);
+
 },
   child: Row(
   mainAxisAlignment: MainAxisAlignment.center,
