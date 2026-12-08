@@ -131,10 +131,14 @@ upText = status.upload.toString();
     setState(() { isConnecting = true; statusText = "Menghubungkan..."; });
     V2RayURL parser = V2ray.parseFromURL(currentLink);
     String rawConfig = parser.getFullConfiguration();
-Map<String, dynamic> jsonConfig = jsonDecode(rawConfig);
-jsonConfig['mux'] = {"enabled": true, "concurrency": 16, "xudpConcurrency": 16};
-jsonConfig['dns'] = {"servers": ["1.1.1.1", "8.8.8.8"]};
-String newConfig = jsonEncode(jsonConfig);
+String newConfig = rawConfig;
+
+if (currentLink.startsWith("vmess://")) {
+  Map<String, dynamic> jsonConfig = jsonDecode(rawConfig);
+  jsonConfig['mux'] = {"enabled": true, "concurrency": 16, "xudpConcurrency": 16};
+  jsonConfig['dns'] = {"servers": ["1.1.1.1", "8.8.8.8"]};
+  newConfig = jsonEncode(jsonConfig);
+}
     bool perm = await v2ray.requestPermission();
     if (!perm) { setState(() { isConnecting = false; statusText = "Izin VPN ditolak"; }); return; }
     await v2ray.startV2Ray(
