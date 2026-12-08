@@ -116,6 +116,17 @@ upText = status.upload.toString();
     final prefs = await SharedPreferences.getInstance();
     await prefs.setStringList("uzz_links", links);
   }
+  String _fixVlessLink(String link) {
+  if (!link.startsWith("vless://")) return link;
+  link = link.replaceAll("security=&", "security=none&");
+  if (link.endsWith("security=")) {
+    link = link + "none";
+  }
+  if (!link.contains("security=")) {
+    link = link.replaceFirst("?", "?security=none&");
+  }
+  return link;
+  }
 
   Future<void> toggleConnect() async {
   if (isConnecting) return; // biar gak ke-klik 2x
@@ -128,8 +139,7 @@ upText = status.upload.toString();
   if (currentLink.isEmpty) { ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Import config dulu!"))); return; }
   try {
     _sengajaMati = false;
-    setState(() { isConnecting = true; statusText = "Menghubungkan..."; });
-    V2RayURL parser = V2ray.parseFromURL(currentLink);
+    parser = V2RayURL.parseFromURL(_fixVlessLink(currentLink));
     String rawConfig = parser.getFullConfiguration();
 String newConfig = rawConfig;
 
@@ -172,7 +182,7 @@ if (currentLink.startsWith("vmess://")) {
               ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Link tidak valid"))); return;
             }
           }
-          setState(() { links.add(t); selected = links.length - 1; });
+          setState(() { links.add(_fixVlessLink(t)); selected = links...
           _save(); importCtrl.clear(); Navigator.pop(context);
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Config ditambahkan!")));
         }, child: Text("Import")),
