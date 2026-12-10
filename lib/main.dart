@@ -116,6 +116,17 @@ upText = status.upload.toString();
     final prefs = await SharedPreferences.getInstance();
     await prefs.setStringList("uzz_links", links);
   }
+  String _fixVlessLink(String link) {
+  if (!link.startsWith("vless://")) return link;
+  link = link.replaceAll("security=&", "security=none&");
+  if (link.endsWith("security=")) {
+    link = link + "none";
+  }
+  if (!link.contains("security=")) {
+    link = link.replaceFirst("?", "?security=none&");
+  }
+  return link;
+  }
 
   Future<void> toggleConnect() async {
   if (isConnecting) return; // biar gak ke-klik 2x
@@ -128,13 +139,21 @@ upText = status.upload.toString();
   if (currentLink.isEmpty) { ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Import config dulu!"))); return; }
   try {
     _sengajaMati = false;
-    setState(() { isConnecting = true; statusText = "Menghubungkan..."; });
-    V2RayURL parser = V2ray.parseFromURL(currentLink);
+    parser = V2RayURL.parseFromURL(_fixVlessLink(currentLink));
+    String rawConfig = parser.getFullConfiguration();
+String newConfig = rawConfig;
+
+if (currentLink.startsWith("vmess://")) {
+  Map<String, dynamic> jsonConfig = jsonDecode(rawConfig);
+  jsonConfig['mux'] = {"enabled": true, "concurrency": 16, "xudpConcurrency": 16};
+  jsonConfig['dns'] = {"servers": ["1.1.1.1", "8.8.8.8"]};
+  newConfig = jsonEncode(jsonConfig);
+}
     bool perm = await v2ray.requestPermission();
     if (!perm) { setState(() { isConnecting = false; statusText = "Izin VPN ditolak"; }); return; }
     await v2ray.startV2Ray(
       remark: parser.remark,
-      config: parser.getFullConfiguration(),
+      config: newConfig,
       proxyOnly: false,
       bypassSubnets: [],
     );
@@ -163,7 +182,7 @@ upText = status.upload.toString();
               ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Link tidak valid"))); return;
             }
           }
-          setState(() { links.add(t); selected = links.length - 1; });
+          setState(() { links.add(_fixVlessLink(t)); selected = links...
           _save(); importCtrl.clear(); Navigator.pop(context);
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Config ditambahkan!")));
         }, child: Text("Import")),
@@ -204,45 +223,69 @@ upText = status.upload.toString();
     if (b < 1024 * 1024) return "${(b / 1024).toStringAsFixed(1)} KB/s";
     return "${(b / 1024 / 1024).toStringAsFixed(2)} MB/s";
     }
-  @override
-Widget build(BuildContext context) {
-  return Scaffold(
-    backgroundColor: Colors.black,
-    appBar: AppBar(backgroundColor: Colors.black, title: const Text('UZZ TUNNEL')),
-    bottomNavigationBar: SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Row(
-          children: [
-            Expanded(child: ElevatedButton.icon(onPressed: () => showImport(), icon: const Icon(Icons.download), label: const Text('Import'), style: ElevatedButton.styleFrom(backgroundColor: Colors.green))),
-            const SizedBox(width: 10),
-            Expanded(child: ElevatedButton.icon(onPressed: () => showServers(), icon: const Icon(Icons.storage), label: const Text('Server'), style: ElevatedButton.styleFrom(backgroundColor: Colors.orange))),
-          ],
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.black,
+      appBar: AppBar(backgroundColor: Colors.transparent, elevation: 0, title: Row(children: [Icon(Icons.shield, color: Color(0xFF4CAF50)), SizedBox(width: 8), Text("UZZ TUNNEL", style: TextStyle(fontWeight: FontWeight.bold))]), actions: [Icon(Icons.settings), SizedBox(width: 16)]),
+      body: Padding(padding: EdgeInsets.all(16), child: Column(children: [
+        Container(padding: EdgeInsets.all(10), decoration: BoxDecoration( color: Colors.black, borderRadius: BorderRadius.circular(16)), child: Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [_stat("Ping", pingText), _stat("Download", downText), _stat("Upload", upText)])),
+        SizedBox(height: 8),
+        const SizedBox(height: 60),
+        GestureDetector(onTap: isConnecting ? null : toggleConnect, child: Container(width: 85, height: 85, decoration: BoxDecoration(shape: BoxShape.circle, gradient: LinearGradient(colors: isConnected ? [Colors.green,Colors.green] : [Colors.grey.shade700, Colors.grey.shade900]), boxShadow: [BoxShadow(color: Colors.blue.withOpacity(0.4), blurRadius: 30)]), child: isConnecting ? CircularProgressIndicator(color: Colors.white) : Icon(Icons.power_settings_new, size: 60, color: Colors.white))),
+        SizedBox(height: 6),
+        Text(statusText, style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: isConnected ? Colors.green : isConnecting ? Colors.orange : Colors.red)),
+        Text(isConnected ? "Terhubung ke $currentName" : "Ketuk tombol untuk menghubungkan", style: TextStyle(color: Colors.grey)),
+        SizedBox(height: 8),
+        Text(currentName, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white)),
+        SizedBox(height: 4),
+
+
+  Spacer(),      
+        Row(
+  mainAxisAlignment: MainAxisAlignment.center,
+  children: [
+    SizedBox(
+      width: 140,
+      height: 48,
+      child: ElevatedButton.icon(
+        onPressed: () {
+           showImport();
+        },
+        icon: Icon(Icons.download, color: Colors.white),
+        label: Text('Import'),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: Colors.green,
+          foregroundColor: Colors.white,
         ),
       ),
     ),
-    body: SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          children: [
-            GestureDetector(
-              onTap: isConnecting ? null : (isConnected ? disconnect : connect),
-              child: SizedBox(
-                height: MediaQuery.of(context).size.height < 650 ? 170 : 250,
-                child: Center(child: Text(isConnected ? 'Terhubung ke server' : (isConnecting ? 'Menghubungkan...' : 'Ketuk untuk terhubung'))),
-              ),
-            ),
-            const SizedBox(height: 10),
-            const Text('Powered by Usmuni Alghazali', style: TextStyle(color: Colors.grey)),
-            const SizedBox(height: 20),
-            const Text('Versi 1.0.0', style: TextStyle(color: Colors.grey)),
-          ],
+    SizedBox(width: 10),
+    SizedBox(
+      width: 140,
+      height: 48,
+      child: ElevatedButton.icon(
+        onPressed: () {
+          showServers();
+        },
+        icon: Icon(Icons.storage, color: Colors.white),
+        label: Text('Server'),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: Colors.orange,
+          foregroundColor: Colors.white,
         ),
       ),
     ),
-  );
-}
+  ],
+),
+
+SizedBox(height: 10),
+        
+        Text("Versi 1.0.0", style: TextStyle(color: Colors.grey)),
+        Text("Powered by Usmuni Alghazali", style: TextStyle(color: Colors.white70, fontSize: 13)),
+        const SizedBox(height: 70),
+        ],
+        ),
+      ));
                     }
   Widget _stat(String l, String v) => Column(children: [Text(v, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)), Text(l, style: TextStyle(color: Colors.grey, fontSize: 12))]);
     void importConfig() {
@@ -251,4 +294,4 @@ Widget build(BuildContext context) {
     );
   }
 
-}
+                       }
