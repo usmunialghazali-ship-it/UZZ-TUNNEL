@@ -139,7 +139,7 @@ upText = status.upload.toString();
   if (currentLink.isEmpty) { ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Import config dulu!"))); return; }
   try {
     _sengajaMati = false;
-    final _parser = V2RayURL.parseFromURL(_fixVlessLink(currentLink));
+    FlutterV2ray.parseFromURL
     String rawConfig = _parser.getFullConfiguration();
 String newConfig = rawConfig;
 
