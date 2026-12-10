@@ -139,8 +139,8 @@ upText = status.upload.toString();
   if (currentLink.isEmpty) { ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Import config dulu!"))); return; }
   try {
     _sengajaMati = false;
-    parser = V2RayURL.parseFromURL(_fixVlessLink(currentLink));
-    String rawConfig = parser.getFullConfiguration();
+    _parser = V2RayURL.parseFromURL(_fixVlessLink(currentLink));
+    String rawConfig = _parser.getFullConfiguration();
 String newConfig = rawConfig;
 
 if (currentLink.startsWith("vmess://")) {
@@ -152,7 +152,7 @@ if (currentLink.startsWith("vmess://")) {
     bool perm = await v2ray.requestPermission();
     if (!perm) { setState(() { isConnecting = false; statusText = "Izin VPN ditolak"; }); return; }
     await v2ray.startV2Ray(
-      remark: parser.remark,
+      remark: _parser.remark,
       config: newConfig,
       proxyOnly: false,
       bypassSubnets: [],
