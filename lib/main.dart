@@ -182,7 +182,7 @@ if (currentLink.startsWith("vmess://")) {
               ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Link tidak valid"))); return;
             }
           }
-          setState(() { links.add(_fixVlessLink(t)); selected = links...
+          setState(() { links.add(_fixVlessLink(t)); selected = links.length - 1; });
           _save(); importCtrl.clear(); Navigator.pop(context);
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Config ditambahkan!")));
    }, child: Text("Import")),
