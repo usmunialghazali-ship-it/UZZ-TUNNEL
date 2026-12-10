@@ -124,9 +124,3 @@ class V2RayService {
     return buildConfig(parseLink(link));
   }
 }
-// Alias biar main.dart lama tetep jalan
-class V2RayURL {
-  static Map<String, dynamic> parseFromURL(String url) {
-    return V2RayService.parseLink(url);
-  }
-}
