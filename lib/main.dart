@@ -185,11 +185,11 @@ if (currentLink.startsWith("vmess://")) {
           setState(() { links.add(_fixVlessLink(t)); selected = links...
           _save(); importCtrl.clear(); Navigator.pop(context);
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Config ditambahkan!")));
-        }, child: Text("Import")),
-      ],
-    ));
-  }
-
+   }, child: Text("Import")),
+   ]),
+   );
+   }
+                       
   void showServers() {
     showModalBottomSheet(context: context, builder: (c) => Container(padding: EdgeInsets.all(16), child: Column(mainAxisSize: MainAxisSize.min, children: [
       Text("Pilih Server ", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
