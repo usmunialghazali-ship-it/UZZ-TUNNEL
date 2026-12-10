@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_v2ray_client/flutter_v2ray.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 void main() { runApp(UzzTunnelApp()); }
 
@@ -109,11 +110,6 @@ upText = status.upload.toString();
     );
     final prefs = await SharedPreferences.getInstance();
     setState(() { links = prefs.getStringList("uzz_links") ?? []; });
-    // Kalau kosong, isi contoh biar gak kosong
-    if (links.isEmpty) {
-      links = ["vless://uuid@sg.example.com:443?encryption=none&security=tls&type=ws&host=sg.example.com&path=%2F#Alvaro"];
-      prefs.setStringList("uzz_links", links);
-    }
   }
 
   Future<void> _save() async {
@@ -177,7 +173,7 @@ upText = status.upload.toString();
 
   void showServers() {
     showModalBottomSheet(context: context, builder: (c) => Container(padding: EdgeInsets.all(16), child: Column(mainAxisSize: MainAxisSize.min, children: [
-      Text("Pilih Server (${links.length})", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+      Text("Pilih Server ", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
       SizedBox(height: 10),
       ...List.generate(links.length, (i) {
         String name = "Config ${i+1}";
@@ -215,58 +211,72 @@ upText = status.upload.toString();
       body: Padding(padding: EdgeInsets.all(16), child: Column(children: [
         Container(padding: EdgeInsets.all(10), decoration: BoxDecoration( color: Colors.black, borderRadius: BorderRadius.circular(16)), child: Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [_stat("Ping", pingText), _stat("Download", downText), _stat("Upload", upText)])),
         SizedBox(height: 8),
-        GestureDetector(onTap: isConnecting ? null : toggleConnect, child: Container(width: 140, height: 140, decoration: BoxDecoration(shape: BoxShape.circle, gradient: LinearGradient(colors: isConnected ? [Color(0xFF3FA44D),Color(0xFF2E7D32)] : [Colors.grey.shade700, Colors.grey.shade900]), boxShadow: [BoxShadow(color: Colors.blue.withOpacity(0.4), blurRadius: 30)]), child: isConnecting ? CircularProgressIndicator(color: Colors.white) : Icon(Icons.power_settings_new, size: 60, color: Colors.white))),
+        GestureDetector(onTap: isConnecting ? null : toggleConnect, child: Container(width: 110, height: 110, decoration: BoxDecoration(shape: BoxShape.circle, gradient: LinearGradient(colors: isConnected ? [Color(0xFF0E7D32),Color(0xFF0E7D32)] : [Colors.grey.shade700, Colors.grey.shade900]), boxShadow: [BoxShadow(color: Colors.blue.withOpacity(0.4), blurRadius: 30)]), child: isConnecting ? CircularProgressIndicator(color: Colors.white) : Icon(Icons.power_settings_new, size: 60, color: Colors.white))),
         SizedBox(height: 6),
         Text(statusText, style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: isConnected ? Colors.green : isConnecting ? Colors.orange : Colors.red)),
         Text(isConnected ? "Terhubung ke $currentName" : "Ketuk tombol untuk menghubungkan", style: TextStyle(color: Colors.grey)),
         SizedBox(height: 8),
         Text(currentName, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white)),
-        Spacer(),
-Padding(
-  padding: EdgeInsets.only(bottom: 85),
-  child: Row(
+        SizedBox(height: 4),
+
+},
+  
+   SizedBox(height: 250),      
+        Row(
   mainAxisAlignment: MainAxisAlignment.center,
-    children: [
-      SizedBox(
-  width: 140,
-  height: 48,
-        child: ElevatedButton.icon(
-          onPressed: () {
-            showImport();
-          },
-          icon: Icon(Icons.download, color: Colors.white),
-          label: Text('Import'),
-          style: ElevatedButton.styleFrom(
-            backgroundColor: Color(0xFF0E7D32),
-            foregroundColor: Colors.white,
-          ),
+  children: [
+    SizedBox(
+      width: 140,
+      height: 48,
+      child: ElevatedButton.icon(
+        onPressed: () {
+           showImport();
+        },
+        icon: Icon(Icons.download, color: Colors.white),
+        label: Text('Import'),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: Colors.green,
+          foregroundColor: Colors.white,
         ),
       ),
-      SizedBox(width: 10),
-      SizedBox(
-  width: 140,
-  height: 48,
-        child: ElevatedButton.icon(
-          onPressed: () {
-            showServers();
-          },
-          icon: Icon(Icons.storage, color: Colors.white),
-          label: Text('Server (2)'),
-          style: ElevatedButton.styleFrom(
-            backgroundColor: Color(0xFF2E7D32),
-            foregroundColor: Colors.white,
-          ),
+    ),
+    SizedBox(width: 10),
+    SizedBox(
+      width: 140,
+      height: 48,
+      child: ElevatedButton.icon(
+        onPressed: () {
+          showServers();
+        },
+        icon: Icon(Icons.storage, color: Colors.white),
+        label: Text('Server'),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: Colors.orange,
+          foregroundColor: Colors.white,
         ),
       ),
-    ],
-  ),
+    ),
+  ],
 ),
 
 SizedBox(height: 10),
         Text("Versi 1.0.0", style: TextStyle(color: Colors.grey)),
         ],
         ),
+                    const SizedBox(height: 6),
+const Center(
+  child: Text(
+    "Powered by Usmuni Alghazali",
+    style: TextStyle(color: Colors.white70, fontSize: 13),
+  ),
+),
       ));
                     }
   Widget _stat(String l, String v) => Column(children: [Text(v, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)), Text(l, style: TextStyle(color: Colors.grey, fontSize: 12))]);
+    void importConfig() {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Fitur Import belum aktif')),
+    );
+  }
+
 }
