@@ -174,7 +174,9 @@ if (currentLink.startsWith("vmess://")) {
     if (data?.text != null) importCtrl.text = data!.text!;
   },
   child: Text("Paste"),
-),
+        ),
+       ],
+     ),
       actions: [
         TextButton(onPressed: () => Navigator.pop(context), child: Text("Batal")),
         ElevatedButton(onPressed: () {
