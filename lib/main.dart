@@ -179,20 +179,26 @@ if (currentLink.startsWith("vmess://")) {
      ),
       actions: [
         TextButton(onPressed: () => Navigator.pop(context), child: Text("Batal")),
-        ElevatedButton(onPressed: () {
-          var t = importCtrl.text.trim();
-          if (t.isEmpty) return;
-          // Validasi pake parser, kalau gagal kasih tau
-          try { V2ray.parseFromURL(t); } catch (e) {
-            // VMESS kadang perlu decode, tapi tetep simpan
-            if (!t.startsWith("vmess://") && !t.startsWith("vless://") && !t.startsWith("trojan://")) {
-              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Link tidak valid"))); return;
-            }
-          }
-          setState(() { links.add(_fixVlessLink(t)); selected = links...
-          _save(); importCtrl.clear(); Navigator.pop(context);
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Config ditambahkan!")));
-   }, child: Text("Import")),
+        ElevatedButton(
+  onPressed: () {
+    var t = importCtrl.text.trim();
+    if (t.isEmpty) return;
+    try {
+      V2ray.parseFromURL(t);
+    } catch (e) {
+      if (!t.startsWith("vmess://") && !t.startsWith("vless://") && !t.startsWith("trojan://") && !t.startsWith("ss://")) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Link tidak valid")));
+        return;
+      }
+    }
+    setState(() { links.add(_fixVlessLink(t)); });
+    _save();
+    importCtrl.clear();
+    Navigator.pop(context);
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Server ditambahkan")));
+  },
+  child: Text("Import"),
+),
    ]),
    );
    }
