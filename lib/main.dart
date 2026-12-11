@@ -147,7 +147,6 @@ if (currentLink.startsWith("vmess://")) {
   Map<String, dynamic> jsonConfig = jsonDecode(rawConfig);
   jsonConfig['mux'] = {"enabled": false, "concurrency": 8};
   jsonConfig['dns'] = {"servers": ["1.1.1.1", "8.8.8.8"]};
-  jsonConfig['routing'] = {"domainStrategy": "IPIfNonMatch", "rules": [{"type": "field", "domain": ["domain:shopee.co.id", "domain:shopee.com", "domain:susercontent.com", "domain:cf.shopee.co.id", "domain:down-id.img.susercontent.com"], "outboundTag": "direct"}, {"type": "field", "ip": ["geoip:private"], "outboundTag": "direct"}]};
   newConfig = jsonEncode(jsonConfig);
 }
     bool perm = await v2ray.requestPermission();
@@ -156,7 +155,7 @@ if (currentLink.startsWith("vmess://")) {
       remark: parser.remark,
       config: newConfig,
       proxyOnly: false,
-      bypassSubnets: ["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"],
+      bypassSubnets: [],
     );
   } catch (e) {
     setState(() { isConnecting = false; statusText = "Gagal: $e"; });
