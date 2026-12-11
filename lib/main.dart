@@ -139,7 +139,7 @@ upText = status.upload.toString();
   if (currentLink.isEmpty) { ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Import config dulu!"))); return; }
   try {
     _sengajaMati = false;
-    parser = V2RayURL.parseFromURL(_fixVlessLink(currentLink));
+    final parser = V2RayURL.parseFromURL(_fixVlessLink(currentLink));
     String rawConfig = parser.getFullConfiguration();
 String newConfig = rawConfig;
 
