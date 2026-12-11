@@ -14,7 +14,7 @@ for perm in [
     if perm not in t:
         t = t.replace('<application', tag + '\n    <application', 1)
 if 'V2rayVPNService' not in t:
-    svc = '<service android:name="dev.amirzr.flutter_v2ray_client.v2ray.services.V2rayVPNService" android:exported="true" android:foregroundServiceType="connectedDevice|dataSync" tools:replace="android:foregroundServiceType"><intent-filter><action android:name="android.net.VpnService" /></intent-filter></service>'
+        svc = '<service android:name="dev.amirzr.flutter_v2ray_client.v2ray.services.V2rayVPNService" android:exported="false" android:foregroundServiceType="dataSync|connectedDevice|remoteMessaging|specialUse"><intent-filter><action android:name="android.net.VpnService" /></intent-filter></service>'
     t = t.replace('</application>', '        ' + svc + '\n    </application>')
 p.write_text(t)
 print("Manifest patched OK")
