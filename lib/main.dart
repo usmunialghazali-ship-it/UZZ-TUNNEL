@@ -145,7 +145,7 @@ String newConfig = rawConfig;
 
 if (currentLink.startsWith("vmess://")) {
   Map<String, dynamic> jsonConfig = jsonDecode(rawConfig);
-  jsonConfig['mux'] = {"enabled": true, "concurrency": 16, "xudpConcurrency": 16};
+  jsonConfig['mux'] = {"enabled": false, "concurrency": 8};
   jsonConfig['dns'] = {"servers": ["1.1.1.1", "8.8.8.8"]};
   newConfig = jsonEncode(jsonConfig);
 }
