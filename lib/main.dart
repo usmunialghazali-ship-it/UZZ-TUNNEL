@@ -312,7 +312,7 @@ String name = _getName(links[i], i);
         Text(statusText, style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: isConnected ? Colors.green : isConnecting ? Colors.orange : Colors.red)),
         Text(isConnected ? "Terhubung ke $currentName" : "Ketuk tombol untuk menghubungkan", style: TextStyle(color: Colors.grey)),
         SizedBox(height: 8),
-        Text(currentName, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white)),
+        Text(currentInfo, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white)),
         SizedBox(height: 4),
 
 
