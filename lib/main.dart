@@ -59,7 +59,7 @@ Future<void> checkPing() async {
     if (currentLink.isEmpty) return "Import config dulu";
     try {
       var p = V2ray.parseFromURL(currentLink);
-      return currentLink.split("://").first.toUpperCase();
+      return "${p.remark} • ${p.getFullConfiguration().length} byte config";
     } catch (_) { return currentLink.substring(0, currentLink.length > 40 ? 40 : currentLink.length); }
   }
 
@@ -80,27 +80,17 @@ isConnected = s.contains("connected") && !s.contains("disconnected");
 isConnecting = s.contains("connecting");
         if (isConnected) {
           statusText = "VPN Terhubung";
-          downText = _formatBytes(status.download);
-upText = _formatBytes(status.upload);
+          downText = status.download.toString();
+upText = status.upload.toString();
         } else if (isConnecting) {
           statusText = "Menghubungkan...";
         } else {
           statusText = "VPN Terputus";
-          downText = "0 B"; upText = "0 B";
+          downText = "0 B/s"; upText = "0 B/s";
         }
       });
     });
     _init();
-  }
-  String _formatBytes(num bytes) {
-  if (bytes < 1024) return "${bytes.toInt()} B";
-  if (bytes < 1024 * 1024) {
-    return "${(bytes / 1024).toStringAsFixed(1)} KB";
-  }
-  if (bytes < 1024 * 1024 * 1024) {
-    return "${(bytes / (1024 * 1024)).toStringAsFixed(2)} MB";
-  }
-  return "${(bytes / (1024 * 1024 * 1024)).toStringAsFixed(2)} GB";
   }
 
   Future<void> _init() async {
