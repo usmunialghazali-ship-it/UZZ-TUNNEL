@@ -194,6 +194,7 @@ if (currentLink.startsWith("vmess://")) {
       }
     }
     setState(() { links.add(_fixVlessLink(t)); });
+    setState(() => selected = links.length - 1);
     _save();
     importCtrl.clear();
     Navigator.pop(context);
