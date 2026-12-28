@@ -110,11 +110,13 @@ upText = _formatBytes(status.upload);
     );
     final prefs = await SharedPreferences.getInstance();
     setState(() { links = prefs.getStringList("uzz_links") ?? []; });
+  setState(() { selected = prefs.getInt("uzz_selected") ?? 0; if (selected >= links.length) selected = 0; });
   }
 
   Future<void> _save() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setStringList("uzz_links", links);
+    await prefs.setInt("uzz_selected", selected);
   }
   String _fixVlessLink(String link) {
   if (!link.startsWith("vless://")) return link;
@@ -257,6 +259,7 @@ String name = _getName(links[i], i);
           onPressed: () async {
             if (isConnected) await v2ray.stopV2Ray();
             selected = i;
+            await _save();
             String name = _getName(links[i], i);
             setState(() {});
             Navigator.pop(context);
