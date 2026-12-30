@@ -323,7 +323,7 @@ String name = _getName(links[i], i);
           Text("Selamat berselancar", style: TextStyle(color: Colors.grey, fontSize: 14)),
         ],
       )
-    : const Text("Belum Terhubung", style: TextStyle(color: Colors.grey, fontSize: 14)),
+    : const Text("Ketuk tombol untuk menghubungkan", style: TextStyle(color: Colors.grey, fontSize: 14)),
         SizedBox(height: 8),
         Text(currentName, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white)),
         SizedBox(height: 4),
