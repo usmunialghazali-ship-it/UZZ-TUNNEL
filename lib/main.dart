@@ -340,7 +340,7 @@ String name = _getName(links[i], i);
         onPressed: () {
            showImport();
         },
-        icon: icon: Icon(Icons.download, color: Colors.green, size: 28),
+        icon: Icon(Icons.download, color: Colors.green, size: 28),
 label: Text('Import', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.green)),
         style: ElevatedButton.styleFrom(
           backgroundColor: Colors.black,
