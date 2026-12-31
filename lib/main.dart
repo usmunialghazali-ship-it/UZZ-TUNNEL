@@ -359,7 +359,7 @@ String name = _getName(links[i], i);
         icon: Icon(Icons.storage, color: Colors.white),
         label: Text('Server'),
         style: ElevatedButton.styleFrom(
-          backgroundColor: Colors.orange,
+          backgroundColor: Colors.green,
           foregroundColor: Colors.white,
         ),
       ),
