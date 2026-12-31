@@ -334,14 +334,14 @@ String name = _getName(links[i], i);
   mainAxisAlignment: MainAxisAlignment.center,
   children: [
     SizedBox(
-      width: 140,
-      height: 48,
+      width: 150,
+      height: 54,
       child: ElevatedButton.icon(
         onPressed: () {
            showImport();
         },
-        icon: Icon(Icons.download, color: Colors.white),
-        label: Text('Import'),
+        icon: Icon(Icons.download, color: Colors.white, size: 28),
+        label: Text('Import', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.white)),
         style: ElevatedButton.styleFrom(
           backgroundColor: Colors.black,
 elevation: 0,
