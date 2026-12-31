@@ -340,8 +340,8 @@ String name = _getName(links[i], i);
         onPressed: () {
            showImport();
         },
-        icon: Icon(Icons.download, color: Colors.white, size: 28),
-        label: Text('Import', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.white)),
+        icon: icon: Icon(Icons.download, color: Colors.green, size: 28),
+label: Text('Import', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.green)),
         style: ElevatedButton.styleFrom(
           backgroundColor: Colors.black,
 elevation: 0,
@@ -358,8 +358,8 @@ shadowColor: Colors.transparent,
         onPressed: () {
           showServers();
         },
-        icon: Icon(Icons.storage, color: Colors.white),
-        label: Text('Server', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.white)),
+        icon: Icon(Icons.storage, color: Colors.green, size: 28),
+label: Text('Server', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.green)),
         style: ElevatedButton.styleFrom(
           backgroundColor: Colors.black,
 elevation: 0,
